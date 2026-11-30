@@ -35,8 +35,11 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [x] Dark mode flash on load (theme is read from localStorage after the first paint)
   - [x] Contact details (phone, email, address, maps link) in one place instead of five
   - [x] PocketBase filter: use `pb.filter()` instead of putting the value straight into the string
-- [ ] **5. Languages in the URL** (`/sl`, `/en`, `/de`)
-  - [ ] Google can index all three languages, correct `<html lang>`, no language flash
+- [x] **5. Languages in the URL** (`/sl`, `/en`, `/de`)
+  - [x] Pages under `app/[lang]/`, `proxy.ts` sends URLs without a language to `/sl`
+  - [x] Language comes from the URL, not localStorage: correct `<html lang>`, no language flash
+  - [x] Every internal link keeps the language (header, footer, buttons, filters)
+  - [x] Title, description and hreflang links per page and language
 - [ ] **6. Storybook and tests**
   - [ ] Storybook 10 + Vitest + MSW (fake PocketBase), a story for every component
   - [ ] Interaction tests (filters, pagination, mobile menu), axe accessibility checks
@@ -52,6 +55,7 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [ ] Product detail page `/products/[id]` with a shareable link
   - [ ] README
   - [ ] Deploy the frontend on Coolify, merge `redesign` into `main`
+  - [ ] Set `metadataBase` in `app/[lang]/layout.tsx` to the real domain, so the hreflang links become full URLs
   - [ ] Delete the TEST products, the client adds the real ones
 
 ## Open decisions

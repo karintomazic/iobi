@@ -69,18 +69,31 @@ Rules: everyone can read, only superusers can write.
 
 ### Pages
 
-- `/`: Hero, Categories, FeaturedProducts, GardenGallery, CTABanner, Footer
-- `/products`: products from PocketBase, 20 per page, category filter from `?category=<key>`
-- `/gallery`: static images from `public/img/`
-- `/contact`: contact details and the map link
+All under `/[lang]` (see i18n):
+
+- `/sl`: Hero, Categories, FeaturedProducts, GardenGallery, CTABanner, Footer
+- `/sl/products`: products from PocketBase, 20 per page, filter and page in the URL
+  (`?category=<key>&page=2`)
+- `/sl/gallery`: static images from `public/img/`
+- `/sl/contact`: contact details and the map link
 
 ### i18n
 
-UI strings are in `src/app/data/translations.ts`, keyed by `sl`, `en`, `de`. The language
-is kept in `localStorage` through `LanguageContext` (default `sl`). Use them with
-`translations[language].section`. Before using a string from outside (localStorage,
-PocketBase) as a key, check it with `isLanguage()` or `isCategoryKey()`. Menu labels are in
-`src/app/data/navigation.json`. Moving languages into the URL is step 5 in `PLAN.md`.
+The language is the first part of the URL: `/sl`, `/en`, `/de`. All pages live in
+`src/app/[lang]/`, and `[lang]/layout.tsx` checks it with `isLanguage()` (`notFound()` otherwise)
+and passes it to `LanguageProvider`. `src/proxy.ts` redirects URLs without a language to `/sl`
+(and keeps the `?query`). There's no localStorage.
+
+- UI strings are in `src/app/data/translations.ts`, keyed by `sl`, `en`, `de`. Use them with
+  `translations[language].section`, where `language` comes from `useLanguage()`.
+- Internal links need the language: ``href={`/${language}/products`}``. Menu labels and hrefs
+  (without the language) are in `src/app/data/navigation.json`.
+- `changeLanguage()` swaps the first part of the current URL and keeps the `?query`.
+- Titles and descriptions are in `translations[lang].meta`. Client pages (products, gallery,
+  contact) get them from a small `layout.tsx` next to them, because client components can't
+  export metadata. Each page also lists its three language versions (`alternates.languages`).
+- Before using a string from outside (URL, PocketBase) as a key, check it with `isLanguage()`
+  or `isCategoryKey()`.
 
 ### Styling
 

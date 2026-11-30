@@ -2,15 +2,24 @@ import "@/app/globals.css";
 import { openSans, playfairDisplay } from "@/app/utils/fonts";
 import { LanguageProvider } from "@/app/context/LanguageContext";
 import Navigation from "@/app/components/navigation/Navigation";
-import { ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLanguage, languages } from "@/app/data/translations";
+import { isLanguage, languages, translations } from "@/app/data/translations";
 
-export const metadata: Metadata = {
-  title: "IOBI",
-  description: "Izdelovanje okrasnih betonskih izdelkov",
-};
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLanguage(lang)) return {};
+
+  const meta = translations[lang].meta;
+
+  return {
+    title: {
+      template: "%s | IOBI",
+      default: meta.homeTitle,
+    },
+    description: meta.homeDescription,
+  };
+}
 
 export function generateStaticParams() {
   return languages.map((lang) => ({ lang }));

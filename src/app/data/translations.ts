@@ -103,6 +103,19 @@ const sl = {
     category3: "Kip orla na skali",
     category4: "Kip ptiča",
   },
+  meta: {
+    homeTitle: "IOBI | Okrasni betonski izdelki za vrt",
+    homeDescription:
+      "Ročno izdelani okrasni betonski izdelki iz Benedikta v Slovenskih goricah: fontane, korita, palčki, živali, angelčki in drugi okraski za vaš vrt.",
+    productsTitle: "Izdelki",
+    productsDescription:
+      "Oglejte si naše betonske fontane, korita, palčke, živali, angelčke, kipce in stebre. Vsi izdelki so ročno izdelani v Benediktu.",
+    galleryTitle: "Galerija",
+    galleryDescription: "Fotografije naših betonskih okrasnih izdelkov na vrtovih in okoli hiše.",
+    contactTitle: "Kontakt",
+    contactDescription:
+      "Pokličite ali pišite nam za povpraševanje. Najdete nas na naslovu Drvanja 29, 2234 Benedikt.",
+  },
   pagination: {
     previous: "Nazaj",
     next: "Naprej",
@@ -218,6 +231,20 @@ const en: Translation = {
     category3: "Eagle statue on a rock",
     category4: "Bird statue",
   },
+  meta: {
+    homeTitle: "IOBI | Decorative Concrete Garden Products",
+    homeDescription:
+      "Handmade decorative concrete products from Benedikt in the Slovenian Hills: fountains, planters, gnomes, animals, angels and more for your garden.",
+    productsTitle: "Products",
+    productsDescription:
+      "Browse our concrete fountains, planters, gnomes, animals, angels, figurines and columns. Every piece is handmade in Benedikt, Slovenia.",
+    galleryTitle: "Gallery",
+    galleryDescription:
+      "Photos of our decorative concrete products in gardens and around the home.",
+    contactTitle: "Contact",
+    contactDescription:
+      "Call or email us with your enquiry. You can find us at Drvanja 29, 2234 Benedikt, Slovenia.",
+  },
   pagination: {
     previous: "Previous",
     next: "Next",
@@ -330,6 +357,19 @@ const de: Translation = {
     category2: "Betonbrunnen mit Trog",
     category3: "Adlerfigur auf einem Felsen",
     category4: "Vogelfigur",
+  },
+  meta: {
+    homeTitle: "IOBI | Dekorative Betonprodukte für den Garten",
+    homeDescription:
+      "Handgefertigte Betondekorationen aus Benedikt in den Slowenischen Hügeln: Brunnen, Pflanzgefäße, Gartenzwerge, Tiere, Engel und mehr für Ihren Garten.",
+    productsTitle: "Produkte",
+    productsDescription:
+      "Entdecken Sie unsere Brunnen, Pflanzgefäße, Gartenzwerge, Tiere, Engel, Figuren und Säulen aus Beton. Jedes Stück wird in Benedikt handgefertigt.",
+    galleryTitle: "Galerie",
+    galleryDescription: "Fotos unserer dekorativen Betonprodukte in Gärten und rund ums Haus.",
+    contactTitle: "Kontakt",
+    contactDescription:
+      "Rufen Sie uns an oder schreiben Sie uns eine E-Mail. Sie finden uns in Drvanja 29, 2234 Benedikt, Slowenien.",
   },
   pagination: {
     previous: "Zurück",
