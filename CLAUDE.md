@@ -24,6 +24,7 @@ npm run typecheck  # tsc --noEmit
 npm run format     # prettier --write .
 npm run storybook  # http://localhost:6006
 npm test           # every story as a test (Vitest + Playwright Chromium)
+npm run test:e2e   # end-to-end tests in e2e/ (builds the site, runs it on port 3100)
 ```
 
 ### Storybook and tests
@@ -38,6 +39,10 @@ npm test           # every story as a test (Vitest + Playwright Chromium)
   the axe accessibility check. `color-contrast` and `heading-order` are off until step 7.
 - URL changes are tested through the mocked router: `getRouter().push` from
   `@storybook/nextjs-vite/navigation.mock`.
+- `e2e/` has the Playwright tests. They click through the production build with the **real**
+  PocketBase (read only), on a desktop and a phone screen. They only rely on things that stay
+  true when products are added (e.g. "živali" has more than 20 products). They also run axe on
+  every page, with the same two rules off.
 
 ### PocketBase
 

@@ -21,10 +21,10 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <section className="bg-surface dark:bg-gray-900">
-        <Hero />
-      </section>
       <main>
+        <section className="bg-surface dark:bg-gray-900">
+          <Hero />
+        </section>
         <section>
           <Categories />
         </section>

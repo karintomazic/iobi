@@ -43,7 +43,7 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
 - [ ] **6. Storybook and tests**
   - [x] Storybook 10 + Vitest + MSW (fake PocketBase), a story for every component
   - [x] Interaction tests (filters, pagination, mobile menu), axe accessibility checks
-  - [ ] Playwright end-to-end tests for the main flows (homepage → category → page 2,
+  - [x] Playwright end-to-end tests for the main flows (homepage → category → page 2,
         switching language, system dark mode), axe check on every page
   - [ ] GitHub Actions: lint, type check, Vitest and Playwright on every push
 - [ ] **7. Accessibility, images, SEO**
