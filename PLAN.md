@@ -41,16 +41,22 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [x] Every internal link keeps the language (header, footer, buttons, filters)
   - [x] Title, description and hreflang links per page and language
 - [ ] **6. Storybook and tests**
-  - [ ] Storybook 10 + Vitest + MSW (fake PocketBase), a story for every component
-  - [ ] Interaction tests (filters, pagination, mobile menu), axe accessibility checks
+  - [x] Storybook 10 + Vitest + MSW (fake PocketBase), a story for every component
+  - [x] Interaction tests (filters, pagination, mobile menu), axe accessibility checks
   - [ ] Playwright end-to-end tests for the main flows (homepage → category → page 2,
-        switching language, dark mode), axe check on every page
+        switching language, system dark mode), axe check on every page
   - [ ] GitHub Actions: lint, type check, Vitest and Playwright on every push
 - [ ] **7. Accessibility, images, SEO**
-  - [ ] Contrast: white text on `#7a9a6b` is 3.2:1 (needs 4.5:1). `#5c7a4e` passes (4.8:1)
-  - [ ] Labels for icon-only buttons (pagination arrows), skip link, focus styles
+  - [ ] Contrast: white text on `#7a9a6b` is 3.2:1 (needs 4.5:1). `#5c7a4e` passes (4.8:1).
+        Green text on white and `text-stone-400` (2.6:1) are too light as well
+  - [ ] Heading levels: product and contact card titles are `<h3>` right under the `<h1>`
+  - [ ] Then turn `color-contrast` and `heading-order` back on in `.storybook/preview.tsx`
+  - [x] Labels for icon-only buttons (pagination arrows), names for the mobile menu and
+        category `<nav>`
+  - [ ] Skip link, focus styles, translate the header's `aria-label="Global"`
   - [ ] `next/image` for all images
-  - [ ] Title and description per page, sitemap, Open Graph image, 404 page
+  - [x] Title and description per page (step 5)
+  - [ ] Sitemap, Open Graph image, 404 page
 - [ ] **8. Finish**
   - [ ] Product detail page `/products/[id]` with a shareable link
   - [ ] README

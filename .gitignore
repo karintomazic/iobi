@@ -40,3 +40,7 @@ next-env.d.ts
 .env
 
 /public/IOBI - slike
+
+# storybook
+/storybook-static
+*storybook.log

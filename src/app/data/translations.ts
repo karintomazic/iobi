@@ -6,6 +6,7 @@ const sl = {
     callUs: "Pokličite nas",
     openMenu: "Odpri meni",
     closeMenu: "Zapri meni",
+    menu: "Meni",
   },
   hero: {
     badge: "Ročno Izdelano",
@@ -134,6 +135,7 @@ const en: Translation = {
     callUs: "Call us",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    menu: "Menu",
   },
   hero: {
     badge: "Handcrafted",
@@ -261,6 +263,7 @@ const de: Translation = {
     callUs: "Rufen Sie uns an",
     openMenu: "Menü öffnen",
     closeMenu: "Menü schließen",
+    menu: "Menü",
   },
   hero: {
     badge: "Handgefertigt",

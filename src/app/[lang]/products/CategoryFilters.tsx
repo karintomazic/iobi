@@ -33,7 +33,7 @@ export default function CategoryFilters({
 
   if (sidebar) {
     return (
-      <nav className="flex flex-col gap-1">
+      <nav className="flex flex-col gap-1" aria-label={categoriesText.title}>
         <p className="mb-3 text-xs font-semibold tracking-[0.15em] text-stone-400 uppercase">
           {categoriesText.title}
         </p>

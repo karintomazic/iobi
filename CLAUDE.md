@@ -22,7 +22,22 @@ npm run build
 npm run lint       # eslint . (flat config in eslint.config.mjs)
 npm run typecheck  # tsc --noEmit
 npm run format     # prettier --write .
+npm run storybook  # http://localhost:6006
+npm test           # every story as a test (Vitest + Playwright Chromium)
 ```
+
+### Storybook and tests
+
+- Every component has a `*.stories.tsx` next to it. Pages are under "Pages/" in Storybook.
+- `.storybook/preview.tsx` wraps every story like `[lang]/layout.tsx` does: fonts and
+  `LanguageProvider`. The "Language" menu in the toolbar switches sl/en/de.
+- Stories never call the real PocketBase. MSW answers with fake data from
+  `src/mocks/pocketbase.ts` (7 categories, 25 "Testni izdelek" products, photos from
+  `public/img`). A story can swap in `emptyHandlers`, `errorHandlers` or `loadingHandlers`.
+- `npm test` runs each story in Chromium: it must render, pass its `play` function and pass
+  the axe accessibility check. `color-contrast` and `heading-order` are off until step 7.
+- URL changes are tested through the mocked router: `getRouter().push` from
+  `@storybook/nextjs-vite/navigation.mock`.
 
 ### PocketBase
 

@@ -1,5 +1,8 @@
 "use client";
 
+import { useLanguage } from "@/app/context/LanguageContext";
+import { translations } from "@/app/data/translations";
+
 interface ProductPaginationProps {
   currentPage: number;
   totalPages: number;
@@ -11,6 +14,9 @@ export default function ProductPagination({
   totalPages,
   onPageChange,
 }: ProductPaginationProps) {
+  const { language } = useLanguage();
+  const t = translations[language].pagination;
+
   if (totalPages <= 1) return null;
 
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
@@ -30,6 +36,7 @@ export default function ProductPagination({
     <div className="mt-12 flex items-center justify-center gap-1.5">
       <button
         onClick={() => onPageChange(currentPage - 1)}
+        aria-label={t.previous}
         disabled={currentPage === 1}
         className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-stone-300 bg-white text-stone-500 transition-colors duration-200 hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-stone-300 disabled:hover:text-stone-500"
       >
@@ -69,6 +76,7 @@ export default function ProductPagination({
 
       <button
         onClick={() => onPageChange(currentPage + 1)}
+        aria-label={t.next}
         disabled={currentPage === totalPages}
         className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-stone-300 bg-white text-stone-500 transition-colors duration-200 hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-stone-300 disabled:hover:text-stone-500"
       >
