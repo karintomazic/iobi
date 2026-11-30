@@ -40,12 +40,12 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [x] Language comes from the URL, not localStorage: correct `<html lang>`, no language flash
   - [x] Every internal link keeps the language (header, footer, buttons, filters)
   - [x] Title, description and hreflang links per page and language
-- [ ] **6. Storybook and tests**
+- [x] **6. Storybook and tests**
   - [x] Storybook 10 + Vitest + MSW (fake PocketBase), a story for every component
   - [x] Interaction tests (filters, pagination, mobile menu), axe accessibility checks
   - [x] Playwright end-to-end tests for the main flows (homepage → category → page 2,
         switching language, system dark mode), axe check on every page
-  - [ ] GitHub Actions: lint, type check, Vitest and Playwright on every push
+  - [x] GitHub Actions: lint, type check, Vitest and Playwright on every push
 - [ ] **7. Accessibility, images, SEO**
   - [ ] Contrast: white text on `#7a9a6b` is 3.2:1 (needs 4.5:1). `#5c7a4e` passes (4.8:1).
         Green text on white and `text-stone-400` (2.6:1) are too light as well

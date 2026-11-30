@@ -20,7 +20,7 @@ against the code.
 npm run dev        # http://localhost:3000
 npm run build
 npm run lint       # eslint . (flat config in eslint.config.mjs)
-npm run typecheck  # tsc --noEmit
+npm run typecheck  # next typegen (LayoutProps, PageProps) + tsc --noEmit
 npm run format     # prettier --write .
 npm run storybook  # http://localhost:6006
 npm test           # every story as a test (Vitest + Playwright Chromium)
@@ -43,6 +43,8 @@ npm run test:e2e   # end-to-end tests in e2e/ (builds the site, runs it on port 
   PocketBase (read only), on a desktop and a phone screen. They only rely on things that stay
   true when products are added (e.g. "živali" has more than 20 products). They also run axe on
   every page, with the same two rules off.
+- `.github/workflows/tests.yml` runs lint, typecheck, format check, `npm test` and
+  `npm run test:e2e` on every push. The PocketBase address is set in the workflow (it's public).
 
 ### PocketBase
 
