@@ -5,6 +5,7 @@ import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/dist/photoswipe.css";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../data/translations";
+import Image from "next/image";
 
 interface ImageSize {
   width: number;
@@ -50,12 +51,12 @@ export default function HeroImages() {
     {
       src: "/img/hero_img6.jpg",
       alt: alts.hero6,
-      className: "w-36 h-48 rounded-2xl overflow-hidden shadow-lg -rotate-1",
+      className: "relative w-36 h-48 rounded-2xl overflow-hidden shadow-lg -rotate-1",
     },
     {
       src: "/img/hero_img2.jpg",
       alt: alts.hero2,
-      className: "w-36 h-48 rounded-2xl overflow-hidden shadow-lg rotate-1 mt-6",
+      className: "relative w-36 h-48 rounded-2xl overflow-hidden shadow-lg rotate-1 mt-6",
     },
   ];
 
@@ -82,11 +83,14 @@ export default function HeroImages() {
               height={dims[img.src]?.height || 900}
             >
               {({ ref, open }) => (
-                <img
+                <Image
                   ref={ref}
                   onClick={open}
                   src={img.src}
                   alt={img.alt}
+                  fill
+                  sizes="176px"
+                  loading="eager"
                   onLoad={(e) => handleLoad(e, img.src)}
                   className="h-full w-full cursor-pointer object-cover transition-[filter] duration-200 hover:brightness-90"
                 />
@@ -107,11 +111,14 @@ export default function HeroImages() {
               height={dims[img.src]?.height || 900}
             >
               {({ ref, open }) => (
-                <img
+                <Image
                   ref={ref}
                   onClick={open}
                   src={img.src}
                   alt={img.alt}
+                  fill
+                  sizes="144px"
+                  loading="eager"
                   onLoad={(e) => handleLoad(e, img.src)}
                   className="h-full w-full cursor-pointer object-cover transition-[filter] duration-200 hover:brightness-90"
                 />

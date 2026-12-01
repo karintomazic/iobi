@@ -138,3 +138,8 @@ and passes it to `LanguageProvider`. `src/proxy.ts` redirects URLs without a lan
 
 Use `getImageUrl(product, fileName, thumb?)` from `src/lib/pocketbase.ts`. Don't build file
 URLs by hand. Product cards use Swiper for several images and Photoswipe for the lightbox.
+
+All images use `next/image` (`<img>` gives a lint warning). Images in a box sized by CSS use
+`fill` + `sizes`, and the box needs `relative` (or `absolute`). `next.config.mjs` allows
+images from `NEXT_PUBLIC_POCKETBASE_URL/api/files/**`. A different PocketBase address (like
+the local Docker one with its port) needs its own entry there.

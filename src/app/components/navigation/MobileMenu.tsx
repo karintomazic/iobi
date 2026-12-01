@@ -7,6 +7,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../data/translations";
 import { contact } from "@/app/data/contact";
+import Image from "next/image";
 
 type MobileMenuProps = {
   isOpen: boolean;
@@ -28,7 +29,13 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10 dark:bg-gray-900 dark:sm:ring-white/10">
           <div className="flex items-center justify-between">
             <Link href={`/${language}`} className="-m-1.5 p-1.5" onClick={onClose}>
-              <img className="h-20 w-auto" src="/img/iobi_logo.png" alt="IOBI" />
+              <Image
+                src="/img/iobi_logo.png"
+                alt="IOBI"
+                width={80}
+                height={81}
+                className="h-20 w-auto"
+              />
             </Link>
             <button
               type="button"

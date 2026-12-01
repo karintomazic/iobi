@@ -7,7 +7,9 @@ const pages = ["/sl", "/sl/products", "/sl/gallery", "/sl/contact", "/en", "/de/
 for (const colorScheme of ["light", "dark"] as const) {
   for (const path of pages) {
     test(`${path} (${colorScheme}) has no accessibility problems`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme });
+      // Reduced motion turns off the products grid's fade-in. Otherwise axe can measure
+      // the text while it's still half transparent and report a contrast problem.
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.goto(path);
 
       // The products page loads its products after the first paint

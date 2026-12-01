@@ -5,6 +5,7 @@ import "photoswipe/dist/photoswipe.css";
 import Footer from "@/app/components/Footer";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { translations } from "@/app/data/translations";
+import Image from "next/image";
 
 export default function GalleryPage() {
   const { language } = useLanguage();
@@ -63,10 +64,12 @@ export default function GalleryPage() {
                         i === 0 || i === 6 ? "sm:col-span-2 lg:col-span-1" : ""
                       }`}
                     >
-                      <div className="aspect-4/3 overflow-hidden">
-                        <img
+                      <div className="relative aspect-4/3 overflow-hidden">
+                        <Image
                           src={image.src}
                           alt={image.alt}
+                          fill
+                          sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
                           className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                           onError={(e) => {
                             const card = e.currentTarget.parentElement?.parentElement;

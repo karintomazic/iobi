@@ -11,6 +11,7 @@ import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { contact } from "@/app/data/contact";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { translations } from "@/app/data/translations";
+import Image from "next/image";
 
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -39,7 +40,13 @@ export default function Navigation() {
       >
         <Link href={`/${language}`} className="shrink-0">
           <div className="flex h-11 w-11 items-center justify-center rounded-full bg-surface dark:bg-gray-800">
-            <img src="/img/iobi_logo.png" alt="IOBI" className="h-8 w-8 object-contain" />
+            <Image
+              src="/img/iobi_logo.png"
+              alt="IOBI"
+              width={32}
+              height={32}
+              className="h-8 w-8 object-contain"
+            />
           </div>
         </Link>
 

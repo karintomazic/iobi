@@ -3,6 +3,7 @@
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function GardenGallery() {
   const { language } = useLanguage();
@@ -45,10 +46,12 @@ export default function GardenGallery() {
         {/* Image grid */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Left: large feature image */}
-          <div className="h-72 overflow-hidden rounded-2xl lg:col-span-2 lg:h-[480px]">
-            <img
+          <div className="relative h-72 overflow-hidden rounded-2xl lg:col-span-2 lg:h-[480px]">
+            <Image
               src={galleryImages[0].src}
               alt={galleryImages[0].alt}
+              fill
+              sizes="(min-width: 1024px) 860px, 100vw"
               className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
@@ -58,20 +61,24 @@ export default function GardenGallery() {
 
           {/* Right: two stacked images */}
           <div className="flex flex-col gap-4">
-            <div className="h-48 overflow-hidden rounded-2xl lg:h-[232px]">
-              <img
+            <div className="relative h-48 overflow-hidden rounded-2xl lg:h-[232px]">
+              <Image
                 src={galleryImages[1].src}
                 alt={galleryImages[1].alt}
+                fill
+                sizes="(min-width: 1024px) 420px, 100vw"
                 className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";
                 }}
               />
             </div>
-            <div className="h-48 overflow-hidden rounded-2xl lg:h-[232px]">
-              <img
+            <div className="relative h-48 overflow-hidden rounded-2xl lg:h-[232px]">
+              <Image
                 src={galleryImages[2].src}
                 alt={galleryImages[2].alt}
+                fill
+                sizes="(min-width: 1024px) 420px, 100vw"
                 className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";

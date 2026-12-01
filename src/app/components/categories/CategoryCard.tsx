@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../data/translations";
+import Image from "next/image";
 
 type CategoryCardProps = {
   src: string;
@@ -25,9 +26,11 @@ export default function CategoryCard({
   return (
     <Link href={href} className={`group relative block h-full min-h-[220px] ${classes ?? ""}`}>
       <div className="relative h-full overflow-hidden rounded-2xl">
-        <img
+        <Image
           src={src}
           alt={alt}
+          fill
+          sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
           className="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent" />

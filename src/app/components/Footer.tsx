@@ -5,6 +5,7 @@ import { translations } from "../data/translations";
 import { contact } from "@/app/data/contact";
 import navigationData from "../data/navigation.json";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   const { language } = useLanguage();
@@ -14,7 +15,13 @@ export default function Footer() {
     <footer className="bg-secondary dark:bg-gray-950">
       <div className="mx-auto flex max-w-7xl flex-col items-center px-6 pt-16 pb-8 text-center lg:px-8">
         <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white">
-          <img src="/img/iobi_logo.png" alt="IOBI" className="h-12 w-12 object-contain" />
+          <Image
+            src="/img/iobi_logo.png"
+            alt="IOBI"
+            width={48}
+            height={48}
+            className="h-12 w-12 object-contain"
+          />
         </div>
         <p className={`mb-3 font-display text-2xl font-bold text-white`}>{footerText.tagline}</p>
         <p className="mb-10 max-w-xs text-sm leading-relaxed text-white/80">

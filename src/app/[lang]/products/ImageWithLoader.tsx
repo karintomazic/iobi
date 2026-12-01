@@ -12,6 +12,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { contact } from "@/app/data/contact";
+import Image from "next/image";
 
 interface ImageWithLoaderProps {
   item: ProductRecord;
@@ -72,21 +73,22 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
                   height={dimensions[index]?.height || 768}
                 >
                   {({ ref, open }) => (
-                    <div className="relative h-full w-full">
+                    <div className="relative h-[400px] w-full">
                       {loadingStates[index] && (
                         <div className="absolute inset-0 flex items-center justify-center">
                           <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-primary dark:border-gray-600"></div>
                         </div>
                       )}
-                      <img
+                      <Image
                         ref={ref}
                         onClick={open}
                         src={getImageUrl(image)}
                         alt={`${item.product_name} - ${tp.image} ${index + 1}`}
-                        className={`h-[400px] w-full cursor-pointer rounded-[16px] object-cover object-center transition-opacity duration-300 ${
+                        fill
+                        sizes="(min-width: 1024px) 500px, (min-width: 640px) 50vw, 100vw"
+                        className={`cursor-pointer rounded-[16px] object-cover object-center transition-opacity duration-300 ${
                           loadingStates[index] ? "opacity-0" : "opacity-100"
                         }`}
-                        loading="lazy"
                         onLoad={(e) => handleImageLoad(e, index)}
                         onError={(e) => handleImageError(e, index)}
                       />

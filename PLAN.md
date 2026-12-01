@@ -58,7 +58,8 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
         category `<nav>`
   - [x] Skip link ("Skoči na vsebino", jumps to `#content`), green focus ring on
         `:focus-visible`, translated `aria-label` for the main menu
-  - [ ] `next/image` for all images
+  - [x] `next/image` for all images (resized, WebP/AVIF, lazy below the fold; PocketBase
+        photos allowed through `images.remotePatterns` in `next.config.mjs`)
   - [x] Title and description per page (step 5)
   - [ ] Sitemap, Open Graph image, 404 page
 - [ ] **8. Finish**
