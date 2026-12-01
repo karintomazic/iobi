@@ -38,3 +38,13 @@ next-env.d.ts
 .DS_Store
 /data
 .env
+
+/public/IOBI - slike
+
+# storybook
+/storybook-static
+*storybook.log
+
+# playwright
+/test-results
+/playwright-report

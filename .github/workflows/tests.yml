@@ -1,0 +1,50 @@
+# Runs every check on GitHub after each push.
+# The results are in the repo's "Actions" tab, and as a ✓ or ✗ next to each commit.
+name: Tests
+
+on: push
+
+# The PocketBase address. It's public (the site calls it from the browser),
+# so it can be written here instead of being a secret.
+env:
+  NEXT_PUBLIC_ENVIRONMENT: production
+  NEXT_PUBLIC_POCKETBASE_URL: https://iobipb.karintomazic.com
+
+jobs:
+  # Lint, types, formatting and every Storybook story as a test
+  checks:
+    name: Lint, types and stories
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
+  # The real site, clicked through in Chromium (runs at the same time as `checks`)
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      # If a test fails, keep its recording so it can be downloaded and replayed
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7

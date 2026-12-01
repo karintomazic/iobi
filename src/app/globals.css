@@ -1,38 +1,59 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-svg-core/styles.css" layer(base);
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-  --color-primary: #60914A;
-  --color-secondary: #2F4858;
-  --color-accent: #1C2B36;
-  --color-text: #1C2B36;
+@theme inline {
+  --font-sans: var(--font-open-sans), sans-serif;
+  --font-display: var(--font-playfair-display), serif;
 }
 
-[data-theme="dark"] {
-  --color-primary: #4F46E5; /* Dark mode primary color */
-  --color-secondary: #22D3EE; /* Dark mode secondary color */
-  --color-accent: #FCD34D; /* Dark mode accent color */
+@theme {
+  --color-primary: #5c7a4e;
+  --color-secondary: #4a6340;
+  /* Green text on the dark mode background (the other greens are too dark there) */
+  --color-primary-light: #9bb88c;
+  --color-accent: #c4956a;
+  --color-surface: #edf2e8;
+  --animate-fade-in: fade-in 300ms ease-out;
 }
 
-body {
-  @apply bg-gray-50 dark:bg-gray-900 transition-colors duration-200;
-}
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  body {
+    @apply bg-surface transition-colors duration-200 dark:bg-gray-900;
+  }
+
+  /* Tailwind v4 shows the normal arrow on buttons, so bring the hand cursor back */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* A clear ring around whatever has keyboard focus (not shown on mouse clicks) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-secondary dark:outline-primary-light;
   }
 }
 
-/* globals.css or your main CSS file */
 .pswp__img {
   @apply object-contain;
 }
 
 .swiper .swiper-pagination-bullet-active {
-  background: #60914A;
+  background: var(--color-primary);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
