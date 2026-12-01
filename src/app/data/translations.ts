@@ -114,6 +114,7 @@ const sl = {
   },
   meta: {
     homeTitle: "IOBI | Okrasni betonski izdelki za vrt",
+    ogTitle: "Okrasni betonski izdelki za vrt",
     homeDescription:
       "Ročno izdelani okrasni betonski izdelki iz Benedikta v Slovenskih goricah: fontane, korita, palčki, živali, angelčki in drugi okraski za vaš vrt.",
     productsTitle: "Izdelki",
@@ -251,6 +252,7 @@ const en: Translation = {
   },
   meta: {
     homeTitle: "IOBI | Decorative Concrete Garden Products",
+    ogTitle: "Decorative concrete garden products",
     homeDescription:
       "Handmade decorative concrete products from Benedikt in the Slovenian Hills: fountains, planters, gnomes, animals, angels and more for your garden.",
     productsTitle: "Products",
@@ -387,6 +389,7 @@ const de: Translation = {
   },
   meta: {
     homeTitle: "IOBI | Dekorative Betonprodukte für den Garten",
+    ogTitle: "Dekorative Betonprodukte für den Garten",
     homeDescription:
       "Handgefertigte Betondekorationen aus Benedikt in den Slowenischen Hügeln: Brunnen, Pflanzgefäße, Gartenzwerge, Tiere, Engel und mehr für Ihren Garten.",
     productsTitle: "Produkte",

@@ -116,6 +116,9 @@ and passes it to `LanguageProvider`. `src/proxy.ts` redirects URLs without a lan
 - Titles and descriptions are in `translations[lang].meta`. Client pages (products, gallery,
   contact) get them from a small `layout.tsx` next to them, because client components can't
   export metadata. Each page also lists its three language versions (`alternates.languages`).
+- `src/app/sitemap.ts` and `robots.ts` serve `/sitemap.xml` and `/robots.txt`. A new page
+  needs adding to the sitemap's list. `[lang]/opengraph-image.tsx` draws the share image
+  (one per language). Full URLs use `SITE_URL` from `src/lib/site.ts`.
 - Before using a string from outside (URL, PocketBase) as a key, check it with `isLanguage()`
   or `isCategoryKey()`.
 

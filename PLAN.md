@@ -46,7 +46,7 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [x] Playwright end-to-end tests for the main flows (homepage → category → page 2,
         switching language, system dark mode), axe check on every page
   - [x] GitHub Actions: lint, type check, Vitest and Playwright on every push
-- [ ] **7. Accessibility, images, SEO**
+- [x] **7. Accessibility, images, SEO**
   - [x] Contrast: primary `#7a9a6b` → `#5c7a4e`, secondary → `#4a6340` (small green text on
         the light green background), `stone-400` → `stone-500`/`600`, footer on `#4a6340`,
         `primary-light` for green text in dark mode. `color-contrast` is on again in Storybook
@@ -64,15 +64,17 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [x] 404 page in all three languages (`[lang]/not-found.tsx`, `[lang]/[...rest]` catches
         unknown URLs), with a 404 status
   - [x] Gallery lightbox used 800x600 for every photo; now each has its real size
-  - [ ] Sitemap and Open Graph image (need the real domain for full URLs)
+  - [x] `sitemap.xml`, `robots.txt` and a share image per language (`[lang]/opengraph-image.tsx`,
+        built at build time with Playfair from `@fontsource/playfair-display`). Full URLs come
+        from `SITE_URL` (`src/lib/site.ts`, defaults to localhost)
 - [ ] **8. Finish**
   - [ ] Product detail page `/products/[id]` with a shareable link
   - [ ] README
   - [ ] Deploy the frontend on Coolify, merge `redesign` into `main`
-  - [ ] Set `metadataBase` in `app/[lang]/layout.tsx` to the real domain, so the hreflang links become full URLs
+  - [ ] Set `SITE_URL` to the real domain on the server (sitemap, robots.txt, hreflang and
+        og:image URLs use it; `metadataBase` in `[lang]/layout.tsx` reads it)
   - [ ] Delete the TEST products, the client adds the real ones
 
 ## Open decisions
 
-- Darker green for text and buttons (`#5c7a4e` or similar): ask the client
 - Real product photos and texts: from the client

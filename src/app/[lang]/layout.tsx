@@ -5,6 +5,7 @@ import Navigation from "@/app/components/navigation/Navigation";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLanguage, languages, translations } from "@/app/data/translations";
+import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -13,6 +14,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const meta = translations[lang].meta;
 
   return {
+    // Turns the relative URLs below (alternates, Open Graph image) into full ones
+    metadataBase: new URL(siteUrl),
     title: {
       template: "%s | IOBI",
       default: meta.homeTitle,
