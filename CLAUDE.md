@@ -36,13 +36,13 @@ npm run test:e2e   # end-to-end tests in e2e/ (builds the site, runs it on port 
   `src/mocks/pocketbase.ts` (7 categories, 25 "Testni izdelek" products, photos from
   `public/img`). A story can swap in `emptyHandlers`, `errorHandlers` or `loadingHandlers`.
 - `npm test` runs each story in Chromium: it must render, pass its `play` function and pass
-  the axe accessibility check. `color-contrast` and `heading-order` are off until step 7.
+  the axe accessibility check. `heading-order` is off until the heading levels are fixed.
 - URL changes are tested through the mocked router: `getRouter().push` from
   `@storybook/nextjs-vite/navigation.mock`.
 - `e2e/` has the Playwright tests. They click through the production build with the **real**
   PocketBase (read only), on a desktop and a phone screen. They only rely on things that stay
   true when products are added (e.g. "živali" has more than 20 products). They also run axe on
-  every page, with the same two rules off.
+  every page in light and dark mode, with `heading-order` off.
 - `.github/workflows/tests.yml` runs lint, typecheck, format check, `npm test` and
   `npm run test:e2e` on every push. The PocketBase address is set in the workflow (it's public).
 
@@ -122,6 +122,9 @@ and passes it to `LanguageProvider`. `src/proxy.ts` redirects URLs without a lan
 - Tailwind v4 config lives in `src/app/globals.css` (there's no `tailwind.config.js`).
 - Theme tokens: `bg-primary`, `text-secondary`, `bg-accent`, `bg-surface` (light green page
   background). Use them instead of hex codes.
+- Contrast (axe checks it): small green text on `bg-surface` uses `text-secondary`, since
+  `text-primary` is only 4.2:1 there. Green text needs `dark:text-primary-light` in dark mode.
+  Gray text: at least `stone-500` on white, `stone-600` on `bg-surface`.
 - Fonts: `font-sans` (Open Sans, body) and `font-display` (Playfair Display, headings). They
   come from `next/font` in `src/app/utils/fonts.ts`.
 - Dark mode follows the visitor's system setting (`prefers-color-scheme`), Tailwind v4's

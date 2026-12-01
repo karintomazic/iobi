@@ -14,8 +14,8 @@ export default function LanguageSwitcher() {
             onClick={() => changeLanguage(code)}
             className={`transition-colors duration-150 ${
               language === code
-                ? "font-bold text-primary"
-                : "font-medium text-stone-400 hover:text-stone-600 dark:text-gray-500 dark:hover:text-gray-300"
+                ? "font-bold text-secondary dark:text-primary-light"
+                : "font-medium text-stone-600 hover:text-stone-900 dark:text-gray-400 dark:hover:text-gray-300"
             }`}
           >
             {code}

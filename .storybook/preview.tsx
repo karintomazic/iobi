@@ -64,10 +64,8 @@ const preview: Preview = {
       test: "error",
       config: {
         rules: [
-          // Turned off until step 7 (see PLAN.md): the green and light gray
-          // text are too light on white, and product/contact card titles
-          // skip a heading level. Both need a design decision first.
-          { id: "color-contrast", enabled: false },
+          // Turned off until the heading levels are fixed (step 7 in PLAN.md):
+          // product/contact card titles skip a heading level.
           { id: "heading-order", enabled: false },
         ],
       },

@@ -7,8 +7,10 @@
 }
 
 @theme {
-  --color-primary: #7a9a6b;
-  --color-secondary: #5c7a4e;
+  --color-primary: #5c7a4e;
+  --color-secondary: #4a6340;
+  /* Green text on the dark mode background (the other greens are too dark there) */
+  --color-primary-light: #9bb88c;
   --color-accent: #c4956a;
   --color-surface: #edf2e8;
   --animate-fade-in: fade-in 300ms ease-out;

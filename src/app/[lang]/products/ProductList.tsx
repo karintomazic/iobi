@@ -40,7 +40,7 @@ function EmptyState() {
           viewBox="0 0 24 24"
           strokeWidth={1.5}
           stroke="currentColor"
-          className="h-8 w-8 text-stone-400"
+          className="h-8 w-8 text-stone-500"
         >
           <path
             strokeLinecap="round"
@@ -50,7 +50,7 @@ function EmptyState() {
         </svg>
       </div>
       <p className="text-lg font-semibold text-stone-700">{tp.emptyTitle}</p>
-      <p className="mt-1 text-sm text-stone-400">{tp.emptyHint}</p>
+      <p className="mt-1 text-sm text-stone-600">{tp.emptyHint}</p>
     </div>
   );
 }
@@ -95,7 +95,9 @@ export default function ProductList({
     <div ref={topRef} className="mx-auto max-w-7xl px-6 py-10 lg:px-8 lg:py-16">
       {/* Mobile filters */}
       <div className="mb-6 lg:hidden">
-        <p className="mb-1 text-base font-semibold text-primary">{t.subtitle}</p>
+        <p className="mb-1 text-base font-semibold text-secondary dark:text-primary-light">
+          {t.subtitle}
+        </p>
         <h1
           className={`mb-4 font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white`}
         >
@@ -112,7 +114,9 @@ export default function ProductList({
       <div className="flex items-start gap-10">
         {/* Sidebar */}
         <aside className="sticky top-[76px] hidden w-44 shrink-0 flex-col lg:flex">
-          <p className="text-sm font-semibold text-primary">{t.subtitle}</p>
+          <p className="text-sm font-semibold text-secondary dark:text-primary-light">
+            {t.subtitle}
+          </p>
           <h1
             className={`mt-1 font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white`}
           >
@@ -124,7 +128,7 @@ export default function ProductList({
               <span className="text-xs font-semibold text-stone-600 dark:text-gray-300">
                 {totalItems} {totalItems === 1 ? tp.itemSingular : tp.itemPlural}
                 {activeCategory && (
-                  <span className="font-normal text-stone-400">
+                  <span className="font-normal text-stone-500">
                     {" · "}
                     {isCategoryKey(activeCategory.category)
                       ? t.categories[activeCategory.category]

@@ -30,7 +30,9 @@ export default function GalleryPage() {
         <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8 lg:py-16">
           {/* Header */}
           <div className="mb-10">
-            <p className="mb-1 text-base font-semibold text-primary">{t.subtitle}</p>
+            <p className="mb-1 text-base font-semibold text-secondary dark:text-primary-light">
+              {t.subtitle}
+            </p>
             <h1
               className={`font-display text-4xl font-bold tracking-tight text-gray-900 lg:text-5xl dark:text-white`}
             >

@@ -11,13 +11,13 @@ export default function Footer() {
   const footerText = translations[language].footerText;
 
   return (
-    <footer className="bg-primary dark:bg-gray-950">
+    <footer className="bg-secondary dark:bg-gray-950">
       <div className="mx-auto flex max-w-7xl flex-col items-center px-6 pt-16 pb-8 text-center lg:px-8">
         <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white">
           <img src="/img/iobi_logo.png" alt="IOBI" className="h-12 w-12 object-contain" />
         </div>
         <p className={`mb-3 font-display text-2xl font-bold text-white`}>{footerText.tagline}</p>
-        <p className="mb-10 max-w-xs text-sm leading-relaxed text-white/70">
+        <p className="mb-10 max-w-xs text-sm leading-relaxed text-white/80">
           {footerText.description}
         </p>
 
@@ -29,7 +29,7 @@ export default function Footer() {
               <Link
                 key={item.id}
                 href={href}
-                className="text-sm text-white/70 transition-colors duration-200 hover:text-white"
+                className="text-sm text-white/80 transition-colors duration-200 hover:text-white"
               >
                 {item.name[language]}
               </Link>
@@ -37,7 +37,7 @@ export default function Footer() {
           })}
         </nav>
 
-        <div className="mb-12 flex flex-wrap justify-center gap-4 text-sm text-white/70 sm:gap-8">
+        <div className="mb-12 flex flex-wrap justify-center gap-4 text-sm text-white/80 sm:gap-8">
           <a
             href={contact.mapLink}
             target="_blank"
@@ -57,14 +57,14 @@ export default function Footer() {
         </div>
 
         <div className="flex w-full items-center justify-between border-t border-white/10 pt-8">
-          <p className="text-xs text-white/50">
+          <p className="text-xs text-white/80">
             © {new Date().getFullYear()} {footerText.text}
           </p>
           <a
             href={contact.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white/50 transition-colors duration-200 hover:text-white"
+            className="text-white/80 transition-colors duration-200 hover:text-white"
             aria-label="Facebook"
           >
             <svg

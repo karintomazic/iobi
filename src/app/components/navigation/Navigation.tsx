@@ -53,7 +53,7 @@ export default function Navigation() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={contact.phoneLink}
-            className="flex items-center gap-1.5 text-sm text-stone-400 transition-colors duration-150 hover:text-primary dark:text-gray-500"
+            className="flex items-center gap-1.5 text-sm text-stone-500 transition-colors duration-150 hover:text-primary dark:text-gray-400"
           >
             <Icon icon={faPhone} className="h-2.5 w-2.5" />
             <span>{contact.phone}</span>

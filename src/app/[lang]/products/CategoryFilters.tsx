@@ -34,7 +34,7 @@ export default function CategoryFilters({
   if (sidebar) {
     return (
       <nav className="flex flex-col gap-1" aria-label={categoriesText.title}>
-        <p className="mb-3 text-xs font-semibold tracking-[0.15em] text-stone-400 uppercase">
+        <p className="mb-3 text-xs font-semibold tracking-[0.15em] text-stone-600 uppercase dark:text-gray-400">
           {categoriesText.title}
         </p>
         {allFilters.map((filter) => {
@@ -45,7 +45,7 @@ export default function CategoryFilters({
               onClick={() => handleSelect(filter.id)}
               className={`rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors duration-150 ${
                 isActive
-                  ? "bg-primary/10 font-semibold text-primary"
+                  ? "bg-primary/10 font-semibold text-secondary dark:text-primary-light"
                   : "text-stone-600 hover:bg-white hover:text-stone-900 dark:text-gray-300"
               }`}
             >

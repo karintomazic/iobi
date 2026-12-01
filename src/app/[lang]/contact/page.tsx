@@ -24,7 +24,9 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8 lg:py-16">
           {/* Header */}
           <div className="mb-10 max-w-2xl">
-            <p className="mb-1 text-base font-semibold text-primary">{t.subtitle}</p>
+            <p className="mb-1 text-base font-semibold text-secondary dark:text-primary-light">
+              {t.subtitle}
+            </p>
             <h1
               className={`font-display text-4xl font-bold tracking-tight text-gray-900 lg:text-5xl dark:text-white`}
             >
@@ -77,7 +79,7 @@ export default function ContactPage() {
                     {contact.city}, {contact.country}
                   </p>
                 </div>
-                <div className="mt-2 inline-flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2 text-sm font-semibold text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-white">
+                <div className="mt-2 inline-flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2 text-sm font-semibold text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-white dark:text-primary-light dark:group-hover:text-white">
                   <span>{t.directionsLabel}</span>
                   <Icon icon={faArrowUpRightFromSquare} className="h-3 w-3" />
                 </div>

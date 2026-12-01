@@ -47,10 +47,12 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
         switching language, system dark mode), axe check on every page
   - [x] GitHub Actions: lint, type check, Vitest and Playwright on every push
 - [ ] **7. Accessibility, images, SEO**
-  - [ ] Contrast: white text on `#7a9a6b` is 3.2:1 (needs 4.5:1). `#5c7a4e` passes (4.8:1).
-        Green text on white and `text-stone-400` (2.6:1) are too light as well
+  - [x] Contrast: primary `#7a9a6b` → `#5c7a4e`, secondary → `#4a6340` (small green text on
+        the light green background), `stone-400` → `stone-500`/`600`, footer on `#4a6340`,
+        `primary-light` for green text in dark mode. `color-contrast` is on again in Storybook
+        and e2e (e2e checks light and dark mode)
   - [ ] Heading levels: product and contact card titles are `<h3>` right under the `<h1>`
-  - [ ] Then turn `color-contrast` and `heading-order` back on in `.storybook/preview.tsx`
+  - [ ] Then turn `heading-order` back on in `.storybook/preview.tsx` and `e2e/accessibility.spec.ts`
   - [x] Labels for icon-only buttons (pagination arrows), names for the mobile menu and
         category `<nav>`
   - [ ] Skip link, focus styles, translate the header's `aria-label="Global"`

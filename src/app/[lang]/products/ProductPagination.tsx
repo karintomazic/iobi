@@ -55,7 +55,7 @@ export default function ProductPagination({
         p === "..." ? (
           <span
             key={`ellipsis-${i}`}
-            className="flex h-9 w-9 items-center justify-center text-sm text-stone-400"
+            className="flex h-9 w-9 items-center justify-center text-sm text-stone-500"
           >
             …
           </span>

@@ -19,7 +19,7 @@ export default function HeroContent() {
       >
         {t.title}
       </h1>
-      <p className="mt-6 max-w-md text-base leading-relaxed text-stone-500 dark:text-gray-400">
+      <p className="mt-6 max-w-md text-base leading-relaxed text-stone-600 dark:text-gray-400">
         {t.subtitle}
       </p>
       <div className="mt-10 flex flex-wrap gap-4">

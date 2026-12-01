@@ -103,7 +103,7 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
           <h3 className="text-[1.1rem] font-bold text-gray-800 capitalize dark:text-gray-100">
             {item.product_name}
           </h3>
-          <span className="shrink-0 text-xs text-gray-400 dark:text-gray-500">
+          <span className="shrink-0 text-xs text-gray-500 dark:text-gray-400">
             {tp.productId}: {item.id}
           </span>
         </div>
@@ -120,7 +120,9 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
           )}
         </div>
         <div className="mt-3 flex items-center justify-between">
-          {price && <p className="text-lg font-semibold text-primary">{price}</p>}
+          {price && (
+            <p className="text-lg font-semibold text-primary dark:text-primary-light">{price}</p>
+          )}
           <a
             href={`${contact.emailLink}?subject=${encodeURIComponent(`${item.product_name} - ${tp.productId}: ${item.id}`)}`}
             className="rounded-lg bg-primary px-3 py-1.5 text-sm text-white transition-colors duration-150 hover:bg-secondary"

@@ -22,7 +22,7 @@ export default function GardenGallery() {
         {/* Header */}
         <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
-            <p className="mb-3 text-xs font-medium tracking-[0.2em] text-primary uppercase">
+            <p className="mb-3 text-xs font-medium tracking-[0.2em] text-secondary uppercase dark:text-primary-light">
               {t.subtitle}
             </p>
             <h2
@@ -30,7 +30,7 @@ export default function GardenGallery() {
             >
               {t.title}
             </h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-stone-500 dark:text-gray-400">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-stone-600 dark:text-gray-400">
               {t.description}
             </p>
           </div>

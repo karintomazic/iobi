@@ -51,7 +51,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 <LanguageSwitcher />
                 <a
                   href={contact.phoneLink}
-                  className="flex items-center gap-2 text-sm font-medium text-primary"
+                  className="flex items-center gap-2 text-sm font-medium text-primary dark:text-primary-light"
                 >
                   <Icon icon={faPhone} className="h-3 w-3" />
                   <span>
@@ -62,7 +62,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   href={contact.mapLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm font-medium text-primary"
+                  className="flex items-center gap-2 text-sm font-medium text-primary dark:text-primary-light"
                 >
                   <Icon icon={faLocationDot} className="h-3 w-3" />
                   <span>{contact.address}</span>

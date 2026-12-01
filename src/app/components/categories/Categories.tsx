@@ -57,7 +57,7 @@ export default function Categories() {
           {/* Editorial text + CTA panel */}
           <div className="flex min-h-[220px] flex-col justify-between rounded-2xl bg-surface p-8 dark:bg-gray-700">
             <div>
-              <p className="mb-4 text-xs font-medium tracking-[0.2em] text-primary uppercase">
+              <p className="mb-4 text-xs font-medium tracking-[0.2em] text-secondary uppercase dark:text-primary-light">
                 {t.subtitle}
               </p>
               <h2

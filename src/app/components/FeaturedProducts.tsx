@@ -30,7 +30,9 @@ export default function FeaturedProducts() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-12 flex items-end justify-between">
           <div>
-            <p className="text-base font-semibold text-primary">{t.subtitle}</p>
+            <p className="text-base font-semibold text-primary dark:text-primary-light">
+              {t.subtitle}
+            </p>
             <h2
               className={`mt-2 font-display text-4xl font-bold tracking-tight text-gray-900 dark:text-white`}
             >
