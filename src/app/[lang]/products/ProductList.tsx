@@ -85,6 +85,14 @@ export default function ProductList({
 
   const activeCategory = categories.find((c) => c.category === selectedCategory);
 
+  // The name of the selected category, or "All products"
+  let categoryName = t.categories.allProducts;
+  if (activeCategory) {
+    categoryName = isCategoryKey(activeCategory.category)
+      ? t.categories[activeCategory.category]
+      : activeCategory.category;
+  }
+
   useEffect(() => {
     if (currentPage > 1) {
       topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -130,9 +138,7 @@ export default function ProductList({
                 {activeCategory && (
                   <span className="font-normal text-stone-500">
                     {" · "}
-                    {isCategoryKey(activeCategory.category)
-                      ? t.categories[activeCategory.category]
-                      : activeCategory.category}
+                    {categoryName}
                   </span>
                 )}
               </span>
@@ -150,6 +156,8 @@ export default function ProductList({
 
         {/* Product grid */}
         <div className="min-w-0 flex-1">
+          {/* Only for screen readers: the product titles (h3) need an h2 above them */}
+          <h2 className="sr-only">{categoryName}</h2>
           {loading ? (
             <SkeletonGrid />
           ) : items.length === 0 ? (

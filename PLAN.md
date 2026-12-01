@@ -51,8 +51,9 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
         the light green background), `stone-400` → `stone-500`/`600`, footer on `#4a6340`,
         `primary-light` for green text in dark mode. `color-contrast` is on again in Storybook
         and e2e (e2e checks light and dark mode)
-  - [ ] Heading levels: product and contact card titles are `<h3>` right under the `<h1>`
-  - [ ] Then turn `heading-order` back on in `.storybook/preview.tsx` and `e2e/accessibility.spec.ts`
+  - [x] Heading levels: the products page has a hidden `<h2>` (category name) above the
+        product cards' `<h3>`; contact card titles are plain text, not headings.
+        `heading-order` is on again, so every axe rule runs in Storybook and e2e
   - [x] Labels for icon-only buttons (pagination arrows), names for the mobile menu and
         category `<nav>`
   - [ ] Skip link, focus styles, translate the header's `aria-label="Global"`

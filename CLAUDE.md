@@ -36,13 +36,13 @@ npm run test:e2e   # end-to-end tests in e2e/ (builds the site, runs it on port 
   `src/mocks/pocketbase.ts` (7 categories, 25 "Testni izdelek" products, photos from
   `public/img`). A story can swap in `emptyHandlers`, `errorHandlers` or `loadingHandlers`.
 - `npm test` runs each story in Chromium: it must render, pass its `play` function and pass
-  the axe accessibility check. `heading-order` is off until the heading levels are fixed.
+  the axe accessibility check (all rules on).
 - URL changes are tested through the mocked router: `getRouter().push` from
   `@storybook/nextjs-vite/navigation.mock`.
 - `e2e/` has the Playwright tests. They click through the production build with the **real**
   PocketBase (read only), on a desktop and a phone screen. They only rely on things that stay
   true when products are added (e.g. "živali" has more than 20 products). They also run axe on
-  every page in light and dark mode, with `heading-order` off.
+  every page in light and dark mode.
 - `.github/workflows/tests.yml` runs lint, typecheck, format check, `npm test` and
   `npm run test:e2e` on every push. The PocketBase address is set in the workflow (it's public).
 

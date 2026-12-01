@@ -18,9 +18,9 @@ export default function ContactCard({ link, icon, title, content }: ContactCardP
         <Icon icon={icon} className="h-4 w-4 text-primary" />
       </div>
       <div>
-        <h3 className="mb-1 text-xs font-medium tracking-[0.15em] text-stone-500 uppercase dark:text-gray-400">
+        <p className="mb-1 text-xs font-medium tracking-[0.15em] text-stone-500 uppercase dark:text-gray-400">
           {title}
-        </h3>
+        </p>
         <p className="text-sm font-medium text-stone-700 dark:text-gray-200">{content}</p>
       </div>
     </>

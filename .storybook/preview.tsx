@@ -62,13 +62,6 @@ const preview: Preview = {
     // Accessibility problems fail the story's test
     a11y: {
       test: "error",
-      config: {
-        rules: [
-          // Turned off until the heading levels are fixed (step 7 in PLAN.md):
-          // product/contact card titles skip a heading level.
-          { id: "heading-order", enabled: false },
-        ],
-      },
     },
   },
 };
