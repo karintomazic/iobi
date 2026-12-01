@@ -71,7 +71,7 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [x] Product detail page `/sl/products/[id]`: photos with lightbox, details, inquiry and
         phone buttons, back link to the product's category, its own share picture, in the
         sitemap. Product names on the cards link to it
-  - [ ] README
+  - [x] README (features, stack, decisions, tests, how to run it) and a new screenshot
   - [ ] Deploy the frontend on Coolify, merge `redesign` into `main`
   - [ ] Set `SITE_URL` to the real domain on the server (sitemap, robots.txt, hreflang and
         og:image URLs use it; `metadataBase` in `[lang]/layout.tsx` reads it)

@@ -416,7 +416,7 @@ export type Language = keyof typeof translations;
 
 export const languages = Object.keys(translations) as Language[];
 
-// Checks if any text (e.g. from localStorage) is one of our languages.
+// Checks if any text (e.g. the first part of the URL) is one of our languages.
 export function isLanguage(value: string | null): value is Language {
   return languages.includes(value as Language);
 }
