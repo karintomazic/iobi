@@ -7,6 +7,8 @@ const sl = {
     openMenu: "Odpri meni",
     closeMenu: "Zapri meni",
     menu: "Meni",
+    mainNavigation: "Glavna navigacija",
+    skipToContent: "Skoči na vsebino",
   },
   hero: {
     badge: "Ročno Izdelano",
@@ -136,6 +138,8 @@ const en: Translation = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     menu: "Menu",
+    mainNavigation: "Main navigation",
+    skipToContent: "Skip to content",
   },
   hero: {
     badge: "Handcrafted",
@@ -264,6 +268,8 @@ const de: Translation = {
     openMenu: "Menü öffnen",
     closeMenu: "Menü schließen",
     menu: "Menü",
+    mainNavigation: "Hauptnavigation",
+    skipToContent: "Zum Inhalt springen",
   },
   hero: {
     badge: "Handgefertigt",

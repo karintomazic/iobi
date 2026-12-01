@@ -33,8 +33,17 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html lang={lang} className={`${openSans.variable} ${playfairDisplay.variable}`}>
       <body className="font-sans">
         <LanguageProvider language={lang}>
+          {/* Hidden until a keyboard user presses Tab: lets them jump past the menu */}
+          <a
+            href="#content"
+            className="sr-only rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-secondary shadow-md focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-60"
+          >
+            {translations[lang].navigation.skipToContent}
+          </a>
           <Navigation />
-          <div className="pt-19">{children}</div>
+          <div id="content" className="pt-19">
+            {children}
+          </div>
         </LanguageProvider>
       </body>
     </html>

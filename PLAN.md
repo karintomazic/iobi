@@ -56,7 +56,8 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
         `heading-order` is on again, so every axe rule runs in Storybook and e2e
   - [x] Labels for icon-only buttons (pagination arrows), names for the mobile menu and
         category `<nav>`
-  - [ ] Skip link, focus styles, translate the header's `aria-label="Global"`
+  - [x] Skip link ("Skoči na vsebino", jumps to `#content`), green focus ring on
+        `:focus-visible`, translated `aria-label` for the main menu
   - [ ] `next/image` for all images
   - [x] Title and description per page (step 5)
   - [ ] Sitemap, Open Graph image, 404 page

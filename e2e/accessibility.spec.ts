@@ -21,3 +21,16 @@ for (const colorScheme of ["light", "dark"] as const) {
     });
   }
 }
+
+test("the skip link jumps past the menu", async ({ page }) => {
+  await page.goto("/sl/products");
+
+  // The first Tab lands on the skip link, which is only visible while focused
+  await page.keyboard.press("Tab");
+  const skipLink = page.getByRole("link", { name: "Skoči na vsebino" });
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeVisible();
+
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#content$/);
+});

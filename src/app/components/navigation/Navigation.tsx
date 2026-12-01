@@ -10,6 +10,7 @@ import Icon from "../Icon";
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { contact } from "@/app/data/contact";
 import { useLanguage } from "@/app/context/LanguageContext";
+import { translations } from "@/app/data/translations";
 
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -34,7 +35,7 @@ export default function Navigation() {
             ? "bg-white/95 shadow-md shadow-black/10 backdrop-blur-md dark:bg-gray-900/95"
             : "bg-white shadow-md shadow-black/5 dark:bg-gray-900"
         }`}
-        aria-label="Global"
+        aria-label={translations[language].navigation.mainNavigation}
       >
         <Link href={`/${language}`} className="shrink-0">
           <div className="flex h-11 w-11 items-center justify-center rounded-full bg-surface dark:bg-gray-800">

@@ -125,6 +125,8 @@ and passes it to `LanguageProvider`. `src/proxy.ts` redirects URLs without a lan
 - Contrast (axe checks it): small green text on `bg-surface` uses `text-secondary`, since
   `text-primary` is only 4.2:1 there. Green text needs `dark:text-primary-light` in dark mode.
   Gray text: at least `stone-500` on white, `stone-600` on `bg-surface`.
+- Keyboard: `globals.css` draws a green ring on `:focus-visible`. Don't remove outlines with
+  `outline-none`. `[lang]/layout.tsx` has the skip link and wraps every page in `#content`.
 - Fonts: `font-sans` (Open Sans, body) and `font-display` (Playfair Display, headings). They
   come from `next/font` in `src/app/utils/fonts.ts`.
 - Dark mode follows the visitor's system setting (`prefers-color-scheme`), Tailwind v4's
