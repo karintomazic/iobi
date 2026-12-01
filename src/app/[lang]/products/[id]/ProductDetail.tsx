@@ -12,23 +12,20 @@ import { isCategoryKey, translations } from "@/app/data/translations";
 import { contact } from "@/app/data/contact";
 import { formatPrice, formatProductCode } from "@/lib/format";
 import { getImageUrl, type ProductRecord } from "@/lib/pocketbase";
-
-interface ImageSize {
-  width: number;
-  height: number;
-}
+import { lightboxPhoto, type LightboxPhoto } from "@/lib/lightbox";
 
 export default function ProductDetail({ product }: { product: ProductRecord }) {
   const { language } = useLanguage();
   const t = translations[language];
   const tp = t.products;
 
-  // Photo sizes for the lightbox, measured when each photo has loaded
-  const [sizes, setSizes] = useState<Record<string, ImageSize>>({});
+  // What the lightbox needs about each photo, read when the photo has loaded
+  const [photos, setPhotos] = useState<Record<string, LightboxPhoto>>({});
 
   const handleLoad = (event: SyntheticEvent<HTMLImageElement>, image: string) => {
-    const { naturalWidth: width, naturalHeight: height } = event.currentTarget;
-    setSizes((prev) => ({ ...prev, [image]: { width, height } }));
+    // The lightbox opens the 1200px wide copy
+    const photo = lightboxPhoto(event, 1200);
+    setPhotos((prev) => ({ ...prev, [image]: photo }));
   };
 
   // The back link goes to the product's category, or to all products
@@ -65,10 +62,11 @@ export default function ProductDetail({ product }: { product: ProductRecord }) {
             {product.product_image.map((image, index) => (
               <Item
                 key={image}
-                original={getImageUrl(product, image)}
-                thumbnail={getImageUrl(product, image, "600x0")}
-                width={sizes[image]?.width || 1200}
-                height={sizes[image]?.height || 900}
+                original={getImageUrl(product, image, "1200x0")}
+                thumbnail={photos[image]?.placeholder}
+                width={photos[image]?.width || 1200}
+                height={photos[image]?.height || 900}
+                cropped
               >
                 {({ ref, open }) => (
                   <button

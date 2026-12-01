@@ -8,6 +8,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import { getImageUrl as getProductImageUrl, type ProductRecord } from "@/lib/pocketbase";
 import { formatPrice, formatProductCode } from "@/lib/format";
+import { lightboxPhoto, type LightboxPhoto } from "@/lib/lightbox";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -19,11 +20,6 @@ interface ImageWithLoaderProps {
   item: ProductRecord;
 }
 
-interface ImageSize {
-  width: number;
-  height: number;
-}
-
 export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
   const { language } = useLanguage();
   const t = translations[language].errors;
@@ -32,14 +28,15 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
   const images = item.product_image;
 
   const [loadingStates, setLoadingStates] = useState(() => images.map(() => true));
-  const [dimensions, setDimensions] = useState<(ImageSize | null)[]>(() => images.map(() => null));
+  const [photos, setPhotos] = useState<(LightboxPhoto | null)[]>(() => images.map(() => null));
   const [hasError, setHasError] = useState(false);
 
   const getImageUrl = (image: string) => getProductImageUrl(item, image);
 
   const handleImageLoad = (event: SyntheticEvent<HTMLImageElement>, index: number) => {
-    const { naturalWidth: width, naturalHeight: height } = event.currentTarget;
-    setDimensions((prev) => prev.map((d, i) => (i === index ? { width, height } : d)));
+    // The lightbox opens the 1200px wide copy
+    const photo = lightboxPhoto(event, 1200);
+    setPhotos((prev) => prev.map((p, i) => (i === index ? photo : p)));
     setLoadingStates((prev) => prev.map((s, i) => (i === index ? false : s)));
   };
 
@@ -70,10 +67,11 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
             {images.map((image, index) => (
               <SwiperSlide key={image} className="bg-gray-100 dark:bg-gray-800">
                 <Item
-                  original={getImageUrl(image)}
-                  thumbnail={getImageUrl(image)}
-                  width={dimensions[index]?.width || 1024}
-                  height={dimensions[index]?.height || 768}
+                  original={getProductImageUrl(item, image, "1200x0")}
+                  thumbnail={photos[index]?.placeholder}
+                  width={photos[index]?.width || 1200}
+                  height={photos[index]?.height || 900}
+                  cropped
                 >
                   {({ ref, open }) => (
                     <div className="relative h-[400px] w-full">

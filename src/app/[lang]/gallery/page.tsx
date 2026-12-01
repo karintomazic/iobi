@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Gallery, Item } from "react-photoswipe-gallery";
 import "photoswipe/dist/photoswipe.css";
 import Footer from "@/app/components/Footer";
@@ -11,6 +12,9 @@ export default function GalleryPage() {
   const { language } = useLanguage();
   const t = translations[language].gardenGallery;
   const alts = translations[language].imageAlts;
+
+  // The copy each photo already shows on the page, used by the lightbox while the big one loads
+  const [placeholders, setPlaceholders] = useState<Record<string, string>>({});
 
   const allImages = [
     { src: "/img/hero_img1.jpg", alt: alts.hero1, w: 532, h: 399 },
@@ -51,9 +55,10 @@ export default function GalleryPage() {
                 <Item
                   key={image.src}
                   original={image.src}
-                  thumbnail={image.src}
+                  thumbnail={placeholders[image.src]}
                   width={image.w}
                   height={image.h}
+                  cropped
                   alt={image.alt}
                 >
                   {({ ref, open }) => (
@@ -71,6 +76,10 @@ export default function GalleryPage() {
                           fill
                           sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
                           className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                          onLoad={(e) => {
+                            const src = e.currentTarget.currentSrc;
+                            setPlaceholders((prev) => ({ ...prev, [image.src]: src }));
+                          }}
                           onError={(e) => {
                             const card = e.currentTarget.parentElement?.parentElement;
                             if (card) card.style.display = "none";

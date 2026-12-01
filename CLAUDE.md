@@ -157,6 +157,12 @@ and passes it to `LanguageProvider`. `src/proxy.ts` redirects URLs without a lan
 Use `getImageUrl(product, fileName, thumb?)` from `src/lib/pocketbase.ts`. Don't build file
 URLs by hand. Product cards use Swiper for several images and Photoswipe for the lightbox.
 
+Lightbox (`<Item>` from react-photoswipe-gallery): call `lightboxPhoto()` from
+`src/lib/lightbox.ts` in the thumbnail's `onLoad`, and pass its `width`, `height` and
+`placeholder` (as `thumbnail`). Add `cropped` when the thumbnail uses `object-cover`.
+PocketBase photos open the `1200x0` copy. Without this the opening zoom jumps or shows an
+empty box, and photos open smaller than they are (PhotoSwipe never shows more than `width`).
+
 All images use `next/image` (`<img>` gives a lint warning). Images in a box sized by CSS use
 `fill` + `sizes`, and the box needs `relative` (or `absolute`). `next.config.mjs` allows
 images from `NEXT_PUBLIC_POCKETBASE_URL/api/files/**`. A different PocketBase address (like
