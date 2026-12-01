@@ -54,7 +54,7 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
   const emailSubject = code ? `${item.product_name} - ${tp.productId}: ${code}` : item.product_name;
 
   return (
-    <div className="group rounded-[20px] border border-stone-200 bg-white p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800">
+    <div className="group flex flex-col rounded-[20px] border border-stone-200 bg-white p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800">
       <div className="w-full overflow-hidden rounded-lg bg-stone-100 dark:bg-gray-700">
         {hasError ? (
           <div className="flex h-full items-center justify-center text-gray-500 dark:text-gray-400">
@@ -103,7 +103,8 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
           </Swiper>
         )}
       </div>
-      <div className="mt-3 px-1">
+      {/* flex-1 + mt-auto below: the price and button always sit at the bottom of the card */}
+      <div className="mt-3 flex flex-1 flex-col px-1">
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="text-[1.1rem] font-bold text-gray-800 capitalize dark:text-gray-100">
             <Link href={`/${language}/products/${item.id}`} className="hover:underline">
@@ -128,7 +129,7 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
             </p>
           )}
         </div>
-        <div className="mt-3 flex items-center justify-between">
+        <div className="mt-auto flex items-center justify-between pt-3">
           {price && (
             <p className="text-lg font-semibold text-primary dark:text-primary-light">{price}</p>
           )}

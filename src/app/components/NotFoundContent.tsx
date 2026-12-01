@@ -27,13 +27,13 @@ export default function NotFoundContent() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               href={`/${language}`}
-              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-secondary"
+              className="rounded-full border-2 border-primary bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-secondary hover:bg-secondary"
             >
               {t.home}
             </Link>
             <Link
               href={`/${language}/products`}
-              className="rounded-full border-2 border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-600 transition-colors duration-200 hover:border-primary hover:text-primary dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300"
+              className="rounded-full border-2 border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-600 transition-colors duration-200 hover:border-primary hover:text-primary dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-primary-light dark:hover:text-primary-light"
             >
               {t.products}
             </Link>

@@ -22,7 +22,7 @@ export default function CTABanner() {
         <div className="flex shrink-0 gap-3">
           <Link
             href={`/${language}/products`}
-            className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-secondary"
+            className="rounded-full border-2 border-primary bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-secondary hover:bg-secondary"
           >
             {t.button1}
           </Link>

@@ -25,7 +25,7 @@ export default function HeroContent() {
       <div className="mt-10 flex flex-wrap gap-4">
         <Link
           href={`/${language}/products`}
-          className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-secondary"
+          className="rounded-full border-2 border-primary bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-secondary hover:bg-secondary"
         >
           {t.heroButton}
         </Link>
