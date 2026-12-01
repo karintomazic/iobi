@@ -96,6 +96,10 @@ All under `/[lang]` (see i18n):
 - `/sl`: Hero, Categories, FeaturedProducts, GardenGallery, CTABanner, Footer
 - `/sl/products`: products from PocketBase, 20 per page, filter and page in the URL
   (`?category=<key>&page=2`)
+- `/sl/products/[id]`: one product (PocketBase record id). A server component: `getProduct()`
+  loads it with `expand: "category"` (404 if it doesn't exist), `ProductDetail.tsx` shows it,
+  and `opengraph-image.tsx` makes its share picture. Server-side PocketBase requests need
+  `requestKey: null`, otherwise the shared client cancels requests that run at the same time
 - `/sl/gallery`: static images from `public/img/`
 - `/sl/contact`: contact details and the map link
 - Any other URL (`/sl/abc`): `[lang]/[...rest]/page.tsx` calls `notFound()`, which shows
@@ -118,7 +122,8 @@ and passes it to `LanguageProvider`. `src/proxy.ts` redirects URLs without a lan
   export metadata. Each page also lists its three language versions (`alternates.languages`).
 - `src/app/sitemap.ts` and `robots.ts` serve `/sitemap.xml` and `/robots.txt`. A new page
   needs adding to the sitemap's list. `[lang]/opengraph-image.tsx` draws the share image
-  (one per language). Full URLs use `SITE_URL` from `src/lib/site.ts`.
+  (one per language), drawn by `renderShareImage()` in `src/lib/share-image.tsx`. Full URLs use
+  `SITE_URL` from `src/lib/site.ts`. The sitemap also lists every product (rebuilt hourly).
 - Before using a string from outside (URL, PocketBase) as a key, check it with `isLanguage()`
   or `isCategoryKey()`.
 

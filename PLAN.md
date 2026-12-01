@@ -68,7 +68,9 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
         built at build time with Playfair from `@fontsource/playfair-display`). Full URLs come
         from `SITE_URL` (`src/lib/site.ts`, defaults to localhost)
 - [ ] **8. Finish**
-  - [ ] Product detail page `/products/[id]` with a shareable link
+  - [x] Product detail page `/sl/products/[id]`: photos with lightbox, details, inquiry and
+        phone buttons, back link to the product's category, its own share picture, in the
+        sitemap. Product names on the cards link to it
   - [ ] README
   - [ ] Deploy the frontend on Coolify, merge `redesign` into `main`
   - [ ] Set `SITE_URL` to the real domain on the server (sitemap, robots.txt, hreflang and

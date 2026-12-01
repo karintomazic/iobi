@@ -13,6 +13,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { contact } from "@/app/data/contact";
 import Image from "next/image";
+import Link from "next/link";
 
 interface ImageWithLoaderProps {
   item: ProductRecord;
@@ -103,7 +104,9 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
       <div className="mt-3 px-1">
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="text-[1.1rem] font-bold text-gray-800 capitalize dark:text-gray-100">
-            {item.product_name}
+            <Link href={`/${language}/products/${item.id}`} className="hover:underline">
+              {item.product_name}
+            </Link>
           </h3>
           <span className="shrink-0 text-xs text-gray-500 dark:text-gray-400">
             {tp.productId}: {item.id}

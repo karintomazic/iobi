@@ -22,6 +22,9 @@ test("sitemap.xml lists every page in all three languages", async ({ request }) 
       expect(sitemap).toContain(`/${lang}${page}"`);
     }
   }
+
+  // Product pages are in it too
+  expect(sitemap).toContain("/sl/products/");
 });
 
 test("robots.txt points to the sitemap", async ({ request }) => {

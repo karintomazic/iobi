@@ -12,6 +12,8 @@ export interface ProductRecord extends RecordModel {
   weight: string;
   category: string;
   featured: boolean;
+  // Filled in only when the request asks for it with { expand: "category" }
+  expand?: { category?: CategoryRecord };
 }
 
 interface TypedPocketBase extends PocketBase {
