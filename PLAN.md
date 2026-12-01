@@ -61,7 +61,10 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [x] `next/image` for all images (resized, WebP/AVIF, lazy below the fold; PocketBase
         photos allowed through `images.remotePatterns` in `next.config.mjs`)
   - [x] Title and description per page (step 5)
-  - [ ] Sitemap, Open Graph image, 404 page
+  - [x] 404 page in all three languages (`[lang]/not-found.tsx`, `[lang]/[...rest]` catches
+        unknown URLs), with a 404 status
+  - [x] Gallery lightbox used 800x600 for every photo; now each has its real size
+  - [ ] Sitemap and Open Graph image (need the real domain for full URLs)
 - [ ] **8. Finish**
   - [ ] Product detail page `/products/[id]` with a shareable link
   - [ ] README

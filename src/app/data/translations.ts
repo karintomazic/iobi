@@ -54,6 +54,12 @@ const sl = {
     workHoursContent: "Pon - Pet: 08:00 - 17:00",
     directionsLabel: "Odpri v Google Zemljevidih",
   },
+  notFound: {
+    title: "Strani ni mogoče najti",
+    text: "Stran, ki jo iščete, ne obstaja ali je bila premaknjena.",
+    home: "Na domačo stran",
+    products: "Oglej si izdelke",
+  },
   errors: {
     imageLoad: "Napaka pri nalaganju slike",
     categoriesLoad: "Napaka pri nalaganju kategorij. Prosimo, poskusite znova.",
@@ -185,6 +191,12 @@ const en: Translation = {
     workHoursContent: "Mon - Fri: 08:00 - 17:00",
     directionsLabel: "Open in Google Maps",
   },
+  notFound: {
+    title: "Page not found",
+    text: "The page you are looking for doesn't exist or has been moved.",
+    home: "Go to the home page",
+    products: "View products",
+  },
   errors: {
     imageLoad: "Error loading image",
     categoriesLoad: "Could not load the categories. Please try again.",
@@ -314,6 +326,12 @@ const de: Translation = {
     workHours: "Arbeitszeit",
     workHoursContent: "Mo - Fr: 08:00 - 17:00",
     directionsLabel: "In Google Maps öffnen",
+  },
+  notFound: {
+    title: "Seite nicht gefunden",
+    text: "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    home: "Zur Startseite",
+    products: "Produkte anzeigen",
   },
   errors: {
     imageLoad: "Fehler beim Laden des Bildes",

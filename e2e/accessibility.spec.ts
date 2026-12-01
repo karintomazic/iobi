@@ -2,7 +2,15 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // The same axe check as in Storybook, but on the real pages, in light and dark mode.
-const pages = ["/sl", "/sl/products", "/sl/gallery", "/sl/contact", "/en", "/de/products"];
+const pages = [
+  "/sl",
+  "/sl/products",
+  "/sl/gallery",
+  "/sl/contact",
+  "/en",
+  "/de/products",
+  "/sl/ne-obstaja",
+];
 
 for (const colorScheme of ["light", "dark"] as const) {
   for (const path of pages) {

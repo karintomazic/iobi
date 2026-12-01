@@ -13,16 +13,16 @@ export default function GalleryPage() {
   const alts = translations[language].imageAlts;
 
   const allImages = [
-    { src: "/img/hero_img1.jpg", alt: alts.hero1, w: 800, h: 600 },
-    { src: "/img/category-1.jpg", alt: alts.category1, w: 800, h: 600 },
-    { src: "/img/hero_img2.jpg", alt: alts.hero2, w: 800, h: 600 },
-    { src: "/img/category-2.jpg", alt: alts.category2, w: 800, h: 600 },
-    { src: "/img/hero_img3.jpg", alt: alts.hero3, w: 800, h: 600 },
-    { src: "/img/category-3.jpg", alt: alts.category3, w: 800, h: 600 },
-    { src: "/img/hero_img4.jpg", alt: alts.hero4, w: 800, h: 600 },
-    { src: "/img/category-4.jpg", alt: alts.category4, w: 800, h: 600 },
-    { src: "/img/hero_img5.jpg", alt: alts.hero5, w: 800, h: 600 },
-    { src: "/img/hero_img6.jpg", alt: alts.hero6, w: 800, h: 600 },
+    { src: "/img/hero_img1.jpg", alt: alts.hero1, w: 532, h: 399 },
+    { src: "/img/category-1.jpg", alt: alts.category1, w: 1024, h: 1024 },
+    { src: "/img/hero_img2.jpg", alt: alts.hero2, w: 1032, h: 774 },
+    { src: "/img/category-2.jpg", alt: alts.category2, w: 516, h: 1032 },
+    { src: "/img/hero_img3.jpg", alt: alts.hero3, w: 524, h: 698 },
+    { src: "/img/category-3.jpg", alt: alts.category3, w: 516, h: 1032 },
+    { src: "/img/hero_img4.jpg", alt: alts.hero4, w: 524, h: 698 },
+    { src: "/img/category-4.jpg", alt: alts.category4, w: 1024, h: 1024 },
+    { src: "/img/hero_img5.jpg", alt: alts.hero5, w: 524, h: 698 },
+    { src: "/img/hero_img6.jpg", alt: alts.hero6, w: 524, h: 698 },
   ];
 
   return (

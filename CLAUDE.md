@@ -98,6 +98,8 @@ All under `/[lang]` (see i18n):
   (`?category=<key>&page=2`)
 - `/sl/gallery`: static images from `public/img/`
 - `/sl/contact`: contact details and the map link
+- Any other URL (`/sl/abc`): `[lang]/[...rest]/page.tsx` calls `notFound()`, which shows
+  `[lang]/not-found.tsx` (content in `components/NotFoundContent.tsx`) with a 404 status
 
 ### i18n
 
