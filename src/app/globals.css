@@ -29,6 +29,12 @@
     @apply bg-surface transition-colors duration-200 dark:bg-gray-900;
   }
 
+  /* Tailwind v4 shows the normal arrow on buttons, so bring the hand cursor back */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   /* A clear ring around whatever has keyboard focus (not shown on mouse clicks) */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-secondary dark:outline-primary-light;
