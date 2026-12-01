@@ -18,7 +18,8 @@ function ProductsContent() {
   const [categories, setCategories] = useState<CategoryRecord[]>([]);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
-  const [loading, setLoading] = useState(false);
+  // true until the first products arrive, so the page never shows "no products" too early
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<"categoriesLoad" | "productsLoad" | null>(null);
 
   const { language } = useLanguage();
@@ -43,10 +44,10 @@ function ProductsContent() {
     });
   };
 
-  // Fetch categories on component mount
+  // Fetch categories on component mount. They don't touch `loading`: only the products
+  // decide when the skeleton goes away.
   useEffect(() => {
     const fetchCategories = async () => {
-      setLoading(true);
       try {
         const categoryRecords = await pb.collection("category").getList(1, 50, {
           requestKey: null,
@@ -55,8 +56,6 @@ function ProductsContent() {
       } catch (err) {
         console.error("Error fetching categories:", err);
         setError("categoriesLoad");
-      } finally {
-        setLoading(false);
       }
     };
     fetchCategories();
