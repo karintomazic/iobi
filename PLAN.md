@@ -72,6 +72,9 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
         phone buttons, back link to the product's category, its own share picture, in the
         sitemap. Product names on the cards link to it
   - [x] README (features, stack, decisions, tests, how to run it) and a new screenshot
+  - [x] Short product numbers ("Šifra: 0012") from a new `code` field instead of the
+        PocketBase id; a hook numbers new products automatically
+  - [ ] On the server: import the new schema, run `scripts/number-products.mjs`, add the hook
   - [ ] Deploy the frontend on Coolify, merge `redesign` into `main`
   - [ ] Set `SITE_URL` to the real domain on the server (sitemap, robots.txt, hreflang and
         og:image URLs use it; `metadataBase` in `[lang]/layout.tsx` reads it)

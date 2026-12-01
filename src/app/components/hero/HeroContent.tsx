@@ -31,7 +31,7 @@ export default function HeroContent() {
         </Link>
         <Link
           href={`/${language}/contact`}
-          className="rounded-full border-2 border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-600 transition-colors duration-200 hover:border-primary hover:text-primary dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300"
+          className="rounded-full border-2 border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-600 transition-colors duration-200 hover:border-primary hover:text-primary dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-primary-light dark:hover:text-primary-light"
         >
           {t.heroButton2}
         </Link>

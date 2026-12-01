@@ -67,6 +67,8 @@ That's for a local Docker PocketBase (`docker compose up`), which isn't used rig
 - `scripts/import-products.mjs`: adds the real products from `scripts/products-import.json`
   (name, category, photo numbers) with photos from a folder of web-sized copies. Price, size
   and weight are left empty for the client to fill in. Same login, skips existing names.
+- `scripts/number-products.mjs`: gives every product without a `code` the next number,
+  category by category (TEST products skipped). `--dry-run` only prints the list. Same login.
 - Never change records in the hosted PocketBase without asking. The client will add the
   real products there.
 
@@ -83,9 +85,15 @@ the record type there. Never create another `new PocketBase(...)`.
 
 - `category`: `category` (text, unique). The key used in URLs and translations:
   `fontane, korita, palcki, zivali, angelcki, kipci, stebri`
-- `products`: `product_name` (text, required), `product_image` (files, up to 10, thumbs
-  600x0 and 1200x0), `price` (number), `size` (text), `weight` (text), `category`
-  (relation, required), `featured` (bool)
+- `products`: `product_name` (text, required), `code` (whole number, unique when set),
+  `product_image` (files, up to 10, thumbs 600x0 and 1200x0), `price` (number), `size`
+  (text), `weight` (text), `category` (relation, required), `featured` (bool)
+
+`code` is the product number (numbered by the script below, the client can change it), shown as "Šifra: 0012" (`formatProductCode()` in
+`src/lib/format.ts`). It's hidden when empty (0); the PocketBase record id is never shown,
+it's only used in URLs. `pocketbase/pb_hooks/product-code.pb.js` gives a new product the next
+free number when the client leaves `code` empty. It runs on the server, so it has to be copied
+into PocketBase's `pb_hooks` folder there.
 
 Rules: everyone can read, only superusers can write.
 

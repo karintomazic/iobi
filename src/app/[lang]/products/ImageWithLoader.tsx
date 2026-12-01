@@ -7,7 +7,7 @@ import { translations } from "@/app/data/translations";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import { getImageUrl as getProductImageUrl, type ProductRecord } from "@/lib/pocketbase";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, formatProductCode } from "@/lib/format";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -50,6 +50,8 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
   };
 
   const price = formatPrice(item.price, "sl");
+  const code = formatProductCode(item.code);
+  const emailSubject = code ? `${item.product_name} - ${tp.productId}: ${code}` : item.product_name;
 
   return (
     <div className="group rounded-[20px] border border-stone-200 bg-white p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800">
@@ -108,9 +110,11 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
               {item.product_name}
             </Link>
           </h3>
-          <span className="shrink-0 text-xs text-gray-500 dark:text-gray-400">
-            {tp.productId}: {item.id}
-          </span>
+          {code && (
+            <span className="shrink-0 text-xs text-gray-500 dark:text-gray-400">
+              {tp.productId}: {code}
+            </span>
+          )}
         </div>
         <div className="mt-2 flex flex-col gap-0.5">
           {item.size && (
@@ -129,7 +133,7 @@ export default function ImageWithLoader({ item }: ImageWithLoaderProps) {
             <p className="text-lg font-semibold text-primary dark:text-primary-light">{price}</p>
           )}
           <a
-            href={`${contact.emailLink}?subject=${encodeURIComponent(`${item.product_name} - ${tp.productId}: ${item.id}`)}`}
+            href={`${contact.emailLink}?subject=${encodeURIComponent(emailSubject)}`}
             className="rounded-lg bg-primary px-3 py-1.5 text-sm text-white transition-colors duration-150 hover:bg-secondary"
           >
             {tp.inquire}

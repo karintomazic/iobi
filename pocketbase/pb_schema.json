@@ -104,6 +104,18 @@
       },
       {
         "hidden": false,
+        "id": "number1997877400",
+        "max": null,
+        "min": 0,
+        "name": "code",
+        "onlyInt": true,
+        "presentable": false,
+        "required": false,
+        "system": false,
+        "type": "number"
+      },
+      {
+        "hidden": false,
         "id": "file1764025370",
         "maxSelect": 10,
         "maxSize": 10485760,
@@ -206,6 +218,8 @@
         "type": "autodate"
       }
     ],
-    "indexes": []
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_products_code` ON `products` (`code`) WHERE `code` > 0"
+    ]
   }
 ]

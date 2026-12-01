@@ -6,6 +6,8 @@ export interface CategoryRecord extends RecordModel {
 
 export interface ProductRecord extends RecordModel {
   product_name: string;
+  // The client's own product number (0 = none yet). Shown as "0012" with formatProductCode()
+  code: number;
   product_image: string[];
   price: number;
   size: string;

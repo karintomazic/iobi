@@ -46,6 +46,7 @@ export const mockProducts: ProductRecord[] = Array.from({ length: 25 }, (_, i) =
     collectionId: "products_col",
     collectionName: "products",
     product_name: `Testni izdelek ${number}`,
+    code: number,
     product_image: [photos[i % photos.length], photos[(i + 1) % photos.length]],
     price: number % 3 === 0 ? 45.5 : 0,
     size: number % 3 === 0 ? "40 x 30 cm" : "",

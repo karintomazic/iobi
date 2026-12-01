@@ -10,7 +10,7 @@ import Icon from "@/app/components/Icon";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { isCategoryKey, translations } from "@/app/data/translations";
 import { contact } from "@/app/data/contact";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, formatProductCode } from "@/lib/format";
 import { getImageUrl, type ProductRecord } from "@/lib/pocketbase";
 
 interface ImageSize {
@@ -41,9 +41,12 @@ export default function ProductDetail({ product }: { product: ProductRecord }) {
   }
 
   const price = formatPrice(product.price, language);
-  const inquiryLink = `${contact.emailLink}?subject=${encodeURIComponent(
-    `${product.product_name} - ${tp.productId}: ${product.id}`,
-  )}`;
+  const code = formatProductCode(product.code);
+  const emailSubject = code
+    ? `${product.product_name} - ${tp.productId}: ${code}`
+    : product.product_name;
+  const hasDetails = code || product.size || product.weight || price;
+  const inquiryLink = `${contact.emailLink}?subject=${encodeURIComponent(emailSubject)}`;
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8 lg:py-16">
@@ -98,32 +101,36 @@ export default function ProductDetail({ product }: { product: ProductRecord }) {
             {product.product_name}
           </h1>
 
-          <dl className="mt-8 divide-y divide-stone-200 border-y border-stone-200 dark:divide-gray-700 dark:border-gray-700">
-            <div className="flex justify-between py-3">
-              <dt className="text-stone-600 dark:text-gray-400">{tp.productId}</dt>
-              <dd className="font-medium text-gray-900 dark:text-gray-100">{product.id}</dd>
-            </div>
-            {product.size && (
-              <div className="flex justify-between py-3">
-                <dt className="text-stone-600 dark:text-gray-400">{tp.size}</dt>
-                <dd className="font-medium text-gray-900 dark:text-gray-100">{product.size}</dd>
-              </div>
-            )}
-            {product.weight && (
-              <div className="flex justify-between py-3">
-                <dt className="text-stone-600 dark:text-gray-400">{tp.weight}</dt>
-                <dd className="font-medium text-gray-900 dark:text-gray-100">{product.weight}</dd>
-              </div>
-            )}
-            {price && (
-              <div className="flex justify-between py-3">
-                <dt className="text-stone-600 dark:text-gray-400">{tp.price}</dt>
-                <dd className="text-lg font-semibold text-secondary dark:text-primary-light">
-                  {price}
-                </dd>
-              </div>
-            )}
-          </dl>
+          {hasDetails && (
+            <dl className="mt-8 divide-y divide-stone-200 border-y border-stone-200 dark:divide-gray-700 dark:border-gray-700">
+              {code && (
+                <div className="flex justify-between py-3">
+                  <dt className="text-stone-600 dark:text-gray-400">{tp.productId}</dt>
+                  <dd className="font-medium text-gray-900 dark:text-gray-100">{code}</dd>
+                </div>
+              )}
+              {product.size && (
+                <div className="flex justify-between py-3">
+                  <dt className="text-stone-600 dark:text-gray-400">{tp.size}</dt>
+                  <dd className="font-medium text-gray-900 dark:text-gray-100">{product.size}</dd>
+                </div>
+              )}
+              {product.weight && (
+                <div className="flex justify-between py-3">
+                  <dt className="text-stone-600 dark:text-gray-400">{tp.weight}</dt>
+                  <dd className="font-medium text-gray-900 dark:text-gray-100">{product.weight}</dd>
+                </div>
+              )}
+              {price && (
+                <div className="flex justify-between py-3">
+                  <dt className="text-stone-600 dark:text-gray-400">{tp.price}</dt>
+                  <dd className="text-lg font-semibold text-secondary dark:text-primary-light">
+                    {price}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
 
           <div className="mt-8 flex flex-wrap gap-4">
             <a
@@ -134,7 +141,7 @@ export default function ProductDetail({ product }: { product: ProductRecord }) {
             </a>
             <a
               href={contact.phoneLink}
-              className="inline-flex items-center gap-2 rounded-full border-2 border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-600 transition-colors duration-200 hover:border-primary hover:text-primary dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-600 transition-colors duration-200 hover:border-primary hover:text-primary dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-primary-light dark:hover:text-primary-light"
             >
               <Icon icon={faPhone} className="h-3 w-3" />
               {t.navigation.callUs}
