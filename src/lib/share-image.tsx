@@ -1,3 +1,5 @@
+// ImageResponse draws plain <img> tags into a PNG, next/image does not work here.
+/* eslint-disable @next/next/no-img-element */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";

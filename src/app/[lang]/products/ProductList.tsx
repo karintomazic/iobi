@@ -12,14 +12,17 @@ function SkeletonGrid() {
   return (
     <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
       {[...Array(6)].map((_, i) => (
-        <div key={i} className="animate-pulse rounded-[20px] border border-stone-200 bg-white p-4">
-          <div className="mb-4 h-64 w-full rounded-lg bg-stone-200" />
-          <div className="mb-2 h-4 w-3/4 rounded-sm bg-stone-200" />
-          <div className="mb-1 h-3 w-1/2 rounded-sm bg-stone-200" />
-          <div className="mb-4 h-3 w-1/3 rounded-sm bg-stone-200" />
+        <div
+          key={i}
+          className="animate-pulse rounded-[20px] border border-stone-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800"
+        >
+          <div className="mb-4 h-64 w-full rounded-lg bg-stone-200 dark:bg-gray-700" />
+          <div className="mb-2 h-4 w-3/4 rounded-sm bg-stone-200 dark:bg-gray-700" />
+          <div className="mb-1 h-3 w-1/2 rounded-sm bg-stone-200 dark:bg-gray-700" />
+          <div className="mb-4 h-3 w-1/3 rounded-sm bg-stone-200 dark:bg-gray-700" />
           <div className="flex items-center justify-between">
-            <div className="h-5 w-16 rounded-sm bg-stone-200" />
-            <div className="h-8 w-28 rounded-lg bg-stone-200" />
+            <div className="h-5 w-16 rounded-sm bg-stone-200 dark:bg-gray-700" />
+            <div className="h-8 w-28 rounded-lg bg-stone-200 dark:bg-gray-700" />
           </div>
         </div>
       ))}

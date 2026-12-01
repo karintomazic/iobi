@@ -10,7 +10,7 @@ export default function HeroContent() {
 
   return (
     <div className="relative w-full lg:w-1/2 lg:shrink-0">
-      <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-white px-4 py-1.5 text-xs tracking-[0.18em] text-primary uppercase">
+      <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-white px-4 py-1.5 text-xs tracking-[0.18em] text-primary uppercase dark:border-primary-light/40 dark:bg-gray-800 dark:text-primary-light">
         <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
         {t.badge}
       </div>

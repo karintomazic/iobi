@@ -38,7 +38,7 @@ export default function ProductPagination({
         onClick={() => onPageChange(currentPage - 1)}
         aria-label={t.previous}
         disabled={currentPage === 1}
-        className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-stone-300 bg-white text-stone-500 transition-colors duration-200 hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-stone-300 disabled:hover:text-stone-500"
+        className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-stone-300 bg-white text-stone-500 transition-colors duration-200 hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-stone-300 disabled:hover:text-stone-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-primary-light dark:hover:text-primary-light dark:disabled:hover:border-gray-600 dark:disabled:hover:text-gray-300"
       >
         <svg
           className="h-4 w-4"
@@ -55,7 +55,7 @@ export default function ProductPagination({
         p === "..." ? (
           <span
             key={`ellipsis-${i}`}
-            className="flex h-9 w-9 items-center justify-center text-sm text-stone-500"
+            className="flex h-9 w-9 items-center justify-center text-sm text-stone-500 dark:text-gray-400"
           >
             …
           </span>
@@ -66,7 +66,7 @@ export default function ProductPagination({
             className={`h-9 w-9 rounded-full text-sm font-semibold transition-colors duration-200 ${
               p === currentPage
                 ? "bg-primary text-white"
-                : "border-2 border-stone-300 bg-white text-stone-600 hover:border-primary hover:text-primary"
+                : "border-2 border-stone-300 bg-white text-stone-600 hover:border-primary hover:text-primary dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-primary-light dark:hover:text-primary-light"
             }`}
           >
             {p}
@@ -78,7 +78,7 @@ export default function ProductPagination({
         onClick={() => onPageChange(currentPage + 1)}
         aria-label={t.next}
         disabled={currentPage === totalPages}
-        className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-stone-300 bg-white text-stone-500 transition-colors duration-200 hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-stone-300 disabled:hover:text-stone-500"
+        className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-stone-300 bg-white text-stone-500 transition-colors duration-200 hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-stone-300 disabled:hover:text-stone-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-primary-light dark:hover:text-primary-light dark:disabled:hover:border-gray-600 dark:disabled:hover:text-gray-300"
       >
         <svg
           className="h-4 w-4"
