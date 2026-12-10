@@ -9,15 +9,19 @@ import { ImageResponse } from "next/og";
 // Used by [lang]/opengraph-image.tsx and [lang]/products/[id]/opengraph-image.tsx.
 export const shareImageSize = { width: 1200, height: 630 };
 
-/** Reads a file from the project and returns it as a data URL, the way ImageResponse needs it. */
-export async function fileAsDataUrl(path: string, type: string) {
-  const file = await readFile(join(process.cwd(), path));
+/**
+ * Reads a photo from public/img and returns it as a data URL, the way ImageResponse needs it.
+ * Only that folder: with a fixed folder the build knows which files the server needs,
+ * instead of copying the whole project into it.
+ */
+export async function fileAsDataUrl(fileName: string, type: string) {
+  const file = await readFile(join(process.cwd(), "public", "img", fileName));
   return `data:${type};base64,${file.toString("base64")}`;
 }
 
 /** `photo` is a URL or a data URL. */
 export async function renderShareImage(title: string, subtitle: string, photo: string) {
-  const logo = await fileAsDataUrl("public/img/iobi_logo.png", "image/png");
+  const logo = await fileAsDataUrl("iobi_logo.png", "image/png");
   const fontFolder = join(process.cwd(), "node_modules/@fontsource/playfair-display/files");
   const playfair = await readFile(join(fontFolder, "playfair-display-latin-700-normal.woff"));
   // The letters č, š, ž are in a separate file

@@ -55,11 +55,11 @@ A few decisions worth explaining:
 
 ## Tests
 
-| What                                                                                              | Tool                                                                                       | How many         |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------- |
-| Every component and page renders, interactions work, no accessibility problems                    | Storybook stories run as tests in Chromium (Vitest), with MSW serving fake PocketBase data | 66               |
-| Real user flows on the production build with the real PocketBase, on a desktop and a phone screen | Playwright                                                                                 | 62               |
-| Accessibility of every page in light and dark mode                                                | axe-core in Playwright                                                                     | (included above) |
+| What                                                                                              | Tool                                                                                           | How many         |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------- |
+| Every component and page renders, interactions work, no accessibility problems                    | Storybook stories run as tests in Chromium (Vitest), with fake products and MSW for the photos | 66               |
+| Real user flows on the production build with the real PocketBase, on a desktop and a phone screen | Playwright                                                                                     | 72               |
+| Accessibility of every page in light and dark mode                                                | axe-core in Playwright                                                                         | (included above) |
 
 GitHub Actions runs lint, the type check, the format check, the stories and the end-to-end tests
 on every push.

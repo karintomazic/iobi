@@ -13,9 +13,9 @@ const pocketBase = new URL(
 
 const isDev = process.env.NODE_ENV === "development";
 
-// Content Security Policy: the browser only loads things from this site, plus
-// PocketBase: the products page asks it for products (connect-src) and the lightbox
-// opens the big photos straight from it (img-src). 'unsafe-inline' is needed for the
+// Content Security Policy: the browser only loads things from this site, plus photos
+// from PocketBase: the lightbox opens the big photos straight from it (img-src). The
+// products themselves are loaded on the server, so the browser never calls its API. 'unsafe-inline' is needed for the
 // scripts Next.js puts inside the page and for the inline styles of Swiper and the
 // lightbox. The dev server also needs eval and a websocket for hot reload.
 const contentSecurityPolicy = [
@@ -24,7 +24,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${pocketBase}`,
   "font-src 'self'",
-  `connect-src 'self' ${pocketBase}${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

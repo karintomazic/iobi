@@ -33,11 +33,8 @@ for (const path of ["/sl", "/sl/gallery", "/sl/contact"]) {
   });
 }
 
-// The products page asks PocketBase for products from the browser, and the lightbox
-// loads the big photo straight from PocketBase: both have to be allowed.
-test("the security policy lets products and the lightbox load from PocketBase", async ({
-  page,
-}) => {
+// The lightbox loads the big photo straight from PocketBase, so that has to be allowed
+test("the security policy lets the products and the lightbox photos load", async ({ page }) => {
   const blocked = watchForBlocked(page);
 
   await page.goto("/sl/products");

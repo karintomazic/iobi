@@ -23,7 +23,7 @@ export async function generateMetadata({
   };
 }
 
-// Only here for the metadata above; the page itself is a client component
+// Only here for the metadata above (from when the page was a client component)
 export default function ProductsLayout({ children }: LayoutProps<"/[lang]/products">) {
   return children;
 }

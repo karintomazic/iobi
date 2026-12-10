@@ -8,15 +8,15 @@ export function proxy(request: NextRequest) {
     (lang) => pathname === `/${lang}` || pathname.startsWith(`/${lang}/`),
   );
 
-  // do nothing show page normally
+  // do nothing, show the page normally
   if (hasLanguage) return;
 
-  // no language int he url - send to slo
+  // no language in the URL: send to Slovenian
   request.nextUrl.pathname = `/sl${pathname}`;
   return NextResponse.redirect(request.nextUrl);
 }
 
 export const config = {
-  // skip next own files and anything witha dot
+  // skip Next.js's own files and anything with a dot (images, robots.txt...)
   matcher: ["/((?!_next|.*\\..*).*)"],
 };

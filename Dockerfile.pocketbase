@@ -1,6 +1,7 @@
 FROM alpine:latest
 
-ARG PB_VERSION=0.23.3
+# The PocketBase version, from PB_VERSION in .env (see docker-compose.yaml)
+ARG PB_VERSION=0.40.6
 
 RUN apk add --no-cache \
     unzip \

@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const t = translations[isLanguage(lang) ? lang : "sl"];
-  const photo = await fileAsDataUrl("public/img/hero_img2.jpg", "image/jpeg");
+  const photo = await fileAsDataUrl("hero_img2.jpg", "image/jpeg");
 
   return renderShareImage(t.meta.ogTitle, t.footerText.tagline, photo);
 }

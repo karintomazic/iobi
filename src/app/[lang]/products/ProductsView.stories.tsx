@@ -1,30 +1,37 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, waitFor } from "storybook/test";
+import { expect } from "storybook/test";
 import { getRouter } from "@storybook/nextjs-vite/navigation.mock";
-import { emptyHandlers, errorHandlers, loadingHandlers } from "@/mocks/pocketbase";
-import Products from "./page";
+import { mockCategories, mockProducts } from "@/mocks/pocketbase";
+import ProductsView from "./ProductsView";
 
-// The products page with the fake PocketBase (25 products, 20 per page).
-// The category and page come from the URL, set here with `query`.
+// The products page. page.tsx loads the products on the server and passes them in;
+// here they come from the fake data (25 products, 20 per page).
 const meta = {
   title: "Pages/Products",
-  component: Products,
+  component: ProductsView,
+  args: {
+    categories: mockCategories,
+    items: mockProducts.slice(0, 20),
+    totalItems: 25,
+    totalPages: 2,
+    currentPage: 1,
+    selectedCategory: "",
+    error: null,
+  },
   parameters: {
     layout: "fullscreen",
     nextjs: {
       navigation: { pathname: "/sl/products", query: {} },
     },
   },
-} satisfies Meta<typeof Products>;
+} satisfies Meta<typeof ProductsView>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
-    // Page 1 shows the first 20 products
-    await waitFor(() => expect(canvas.getAllByText(/Testni izdelek/)).toHaveLength(20));
-    await expect(canvas.getByText("Testni izdelek 1")).toBeInTheDocument();
+    await expect(canvas.getAllByText(/Testni izdelek/)).toHaveLength(20);
 
     // Clicking page 2 puts it in the URL (the URL is what loads the products)
     await userEvent.click(canvas.getByRole("button", { name: "Stran 2" }));
@@ -36,29 +43,38 @@ export const Default: Story = {
 
 // /sl/products?page=2: the last 5 products
 export const SecondPage: Story = {
+  args: {
+    items: mockProducts.slice(20),
+    currentPage: 2,
+  },
   parameters: {
     nextjs: {
       navigation: { pathname: "/sl/products", query: { page: "2" } },
     },
   },
   play: async ({ canvas }) => {
-    await waitFor(() => expect(canvas.getAllByText(/Testni izdelek/)).toHaveLength(5));
-    await expect(canvas.getByText("Testni izdelek 21")).toBeInTheDocument();
+    await expect(canvas.getAllByText(/Testni izdelek/)).toHaveLength(5);
+    await expect(canvas.getByRole("button", { name: "Stran 2" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   },
 };
 
-// /sl/products?category=zivali: only the animals
+// /sl/products?category=zivali: only the animals (products 4, 11, 18 and 25)
 export const FilteredByCategory: Story = {
+  args: {
+    items: mockProducts.filter((product) => product.category === "cat_zivali"),
+    totalItems: 4,
+    totalPages: 1,
+    selectedCategory: "zivali",
+  },
   parameters: {
     nextjs: {
       navigation: { pathname: "/sl/products", query: { category: "zivali" } },
     },
   },
   play: async ({ canvas, userEvent }) => {
-    // Products 4, 11, 18 and 25 are in "zivali"
-    await waitFor(() => expect(canvas.getAllByText(/Testni izdelek/)).toHaveLength(4));
-    await expect(canvas.getByText("Testni izdelek 25")).toBeInTheDocument();
-
     // A new category always starts again on page 1
     const [mobileButton] = canvas.getAllByRole("button", { name: "Fontane" });
     await userEvent.click(mobileButton);
@@ -79,30 +95,28 @@ export const English: Story = {
   },
 };
 
-export const Loading: Story = {
-  parameters: {
-    msw: { handlers: { pocketbase: loadingHandlers } },
-  },
-};
-
 export const NoProducts: Story = {
-  parameters: {
-    msw: { handlers: { pocketbase: emptyHandlers } },
+  args: {
+    items: [],
+    totalItems: 0,
+    totalPages: 0,
   },
   play: async ({ canvas }) => {
-    await expect(
-      await canvas.findByText("V tej kategoriji trenutno ni izdelkov"),
-    ).toBeInTheDocument();
+    await expect(canvas.getByText("V tej kategoriji trenutno ni izdelkov")).toBeInTheDocument();
   },
 };
 
 // PocketBase is down: an error message instead of products
 export const ServerError: Story = {
-  parameters: {
-    msw: { handlers: { pocketbase: errorHandlers } },
+  args: {
+    categories: [],
+    items: [],
+    totalItems: 0,
+    totalPages: 0,
+    error: "productsLoad",
   },
   play: async ({ canvas }) => {
-    await expect(await canvas.findByText(/Napaka pri nalaganju/)).toBeInTheDocument();
+    await expect(canvas.getByText(/Napaka pri nalaganju/)).toBeInTheDocument();
   },
 };
 
