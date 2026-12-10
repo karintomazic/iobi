@@ -7,7 +7,6 @@ export const contact = {
   emailLink: "mailto:tomazics@gmail.com",
   street: "Drvanja 29",
   city: "2234 Benedikt",
-  country: "Slovenija",
   address,
   mapLink: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
   directionsLink: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`,

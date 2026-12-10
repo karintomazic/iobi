@@ -27,3 +27,14 @@ export const Mobile: Story = {
     viewport: { value: "mobile1" },
   },
 };
+
+// The country and the labels are in the page's language
+export const German: Story = {
+  globals: {
+    language: "de",
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("2234 Benedikt, Slowenien")).toBeInTheDocument();
+    await expect(canvas.getByText("Öffnungszeiten")).toBeInTheDocument();
+  },
+};

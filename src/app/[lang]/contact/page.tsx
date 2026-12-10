@@ -76,7 +76,7 @@ export default function ContactPage() {
                     {contact.street}
                   </p>
                   <p className="mt-0.5 text-sm text-stone-500 dark:text-gray-300">
-                    {contact.city}, {contact.country}
+                    {contact.city}, {t.country}
                   </p>
                 </div>
                 <div className="mt-2 inline-flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2 text-sm font-semibold text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-white dark:text-primary-light dark:group-hover:text-white">

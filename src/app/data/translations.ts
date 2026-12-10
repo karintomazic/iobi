@@ -35,7 +35,7 @@ const sl = {
     descriptions: {
       fontane: "Okrasne vodne fontane za vrt",
       korita: "Betonska korita in posode",
-      palcki: "Ročno izdelani palčki in čarovnice",
+      palcki: "Ročno izdelani palčki in fontane",
       zivali: "Figure in kipci živali",
       angelcki: "Angelčki in verski kipci",
       kipci: "Okrasne figure in skulpture",
@@ -52,6 +52,7 @@ const sl = {
     email: "E-pošta",
     workHours: "Delovni čas",
     workHoursContent: "Pon - Pet: 08:00 - 17:00",
+    country: "Slovenija",
     directionsLabel: "Odpri v Google Zemljevidih",
   },
   notFound: {
@@ -154,7 +155,7 @@ const en: Translation = {
     badge: "Handcrafted",
     title: "Decorative Concrete Products For Your Home",
     subtitle:
-      "Discover our diverse range of products that will enrich your home and create a magical surroundings. In our selection you will find quality concrete benches, grills, fountains and other small decorative items.",
+      "Discover our diverse range of products that will enrich your home and create magical surroundings. In our selection you will find quality concrete benches, grills, fountains and other small decorative items.",
     heroButton: "View products",
     heroButton2: "How to find us",
   },
@@ -173,9 +174,9 @@ const en: Translation = {
       stebri: "Columns",
     },
     descriptions: {
-      fontane: "Decorative water fountains",
+      fontane: "Decorative water fountains for the garden",
       korita: "Concrete planters and pots",
-      palcki: "Handcrafted garden gnomes",
+      palcki: "Handcrafted gnomes and fountains",
       zivali: "Animal figures and statues",
       angelcki: "Angels and religious figures",
       kipci: "Decorative figurines and sculptures",
@@ -190,8 +191,9 @@ const en: Translation = {
     adress: "Address",
     phone: "Phone",
     email: "Email",
-    workHours: "Working hours",
+    workHours: "Opening hours",
     workHoursContent: "Mon - Fri: 08:00 - 17:00",
+    country: "Slovenia",
     directionsLabel: "Open in Google Maps",
   },
   notFound: {
@@ -243,7 +245,7 @@ const en: Translation = {
   imageAlts: {
     hero1: "Garden bed with concrete statues",
     hero2: "Concrete statues on a stone bed in a garden",
-    hero3: "Statue of a boy carrying a flower planter",
+    hero3: "Statue of a boy with a flower planter on his shoulder",
     hero4: "Statue of a girl with a wheelbarrow full of flowers",
     hero5: "Statue of a woman with a basket in a garden",
     hero6: "Small concrete statue under a tree in a garden",
@@ -265,7 +267,7 @@ const en: Translation = {
       "Photos of our decorative concrete products in gardens and around the home.",
     contactTitle: "Contact",
     contactDescription:
-      "Call or email us with your enquiry. You can find us at Drvanja 29, 2234 Benedikt, Slovenia.",
+      "Call or email us with your inquiry. You can find us at Drvanja 29, 2234 Benedikt, Slovenia.",
   },
   pagination: {
     previous: "Previous",
@@ -293,7 +295,7 @@ const de: Translation = {
     badge: "Handgefertigt",
     title: "Dekorative Betonprodukte für Ihr Zuhause",
     subtitle:
-      "Entdecken Sie unser vielfältiges Sortiment, das Ihr Zuhause bereichert und eine zauberhafte Umgebung schafft. In unserem Sortiment finden Sie hochwertige Betonbänke, Grills, Brunnen und andere kleine Dekoprodukte.",
+      "Entdecken Sie unser vielfältiges Sortiment, das Ihr Zuhause bereichert und eine zauberhafte Umgebung schafft. In unserer Auswahl finden Sie hochwertige Betonbänke, Grills, Brunnen und andere kleinere Dekorationsartikel.",
     heroButton: "Produkte anzeigen",
     heroButton2: "So finden Sie uns",
   },
@@ -314,7 +316,7 @@ const de: Translation = {
     descriptions: {
       fontane: "Dekorative Wasserbrunnen für den Garten",
       korita: "Betonpflanzkübel und Pflanzgefäße",
-      palcki: "Handgefertigte Gartenzwerge",
+      palcki: "Handgefertigte Gartenzwerge und Brunnen",
       zivali: "Tierfiguren und Statuen",
       angelcki: "Engel und religiöse Figuren",
       kipci: "Dekorative Figuren und Skulpturen",
@@ -329,8 +331,9 @@ const de: Translation = {
     adress: "Adresse",
     phone: "Telefon",
     email: "E-Mail",
-    workHours: "Arbeitszeit",
+    workHours: "Öffnungszeiten",
     workHoursContent: "Mo - Fr: 08:00 - 17:00",
+    country: "Slowenien",
     directionsLabel: "In Google Maps öffnen",
   },
   notFound: {
@@ -372,7 +375,7 @@ const de: Translation = {
     title: "Suchen Sie etwas Besonderes?",
     subtitle: "Stöbern Sie in unserem Sortiment oder kontaktieren Sie uns für eine Anfrage.",
     button1: "Alle Produkte",
-    button2: "Kontakt",
+    button2: "Kontaktieren Sie uns",
   },
   footerText: {
     text: "Stojan Tomažič s.p. - Alle Rechte vorbehalten",
@@ -403,7 +406,7 @@ const de: Translation = {
     galleryDescription: "Fotos unserer dekorativen Betonprodukte in Gärten und rund ums Haus.",
     contactTitle: "Kontakt",
     contactDescription:
-      "Rufen Sie uns an oder schreiben Sie uns eine E-Mail. Sie finden uns in Drvanja 29, 2234 Benedikt, Slowenien.",
+      "Rufen Sie uns an oder schreiben Sie uns eine E-Mail. Unsere Adresse: Drvanja 29, 2234 Benedikt, Slowenien.",
   },
   pagination: {
     previous: "Zurück",
