@@ -69,8 +69,14 @@ function listResponse<T>(items: T[], page: number, perPage: number) {
   };
 }
 
-/** Answers an image request with the photo of the same name in public/img. */
+/**
+ * Answers an image request with the photo of the same name in public/img.
+ * "missing.jpg" always fails, for stories that show a photo that can't load.
+ */
 async function photo(fileName: string) {
+  if (fileName === "missing.jpg") {
+    return new HttpResponse(null, { status: 404 });
+  }
   const image = await fetch(`/img/${fileName}`);
 
   return new HttpResponse(await image.arrayBuffer(), {

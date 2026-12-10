@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 import { Gallery } from "react-photoswipe-gallery";
 import { mockProducts } from "@/mocks/pocketbase";
 import ImageWithLoader from "./ImageWithLoader";
@@ -40,5 +40,16 @@ export const WithoutDetails: Story = {
   },
   play: async ({ canvas }) => {
     await expect(canvas.queryByText(/€/)).toBeNull();
+  },
+};
+
+// The first photo can't load: it shows a message, but the second photo still shows
+export const OneBrokenPhoto: Story = {
+  args: {
+    item: { ...mockProducts[0], product_image: ["missing.jpg", mockProducts[0].product_image[1]] },
+  },
+  play: async ({ canvas }) => {
+    await waitFor(() => expect(canvas.getByText("Napaka pri nalaganju slike")).toBeVisible());
+    await expect(canvas.getByRole("img", { name: /Slika 2/i })).toBeInTheDocument();
   },
 };

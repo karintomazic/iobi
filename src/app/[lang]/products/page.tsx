@@ -75,12 +75,18 @@ function ProductsContent() {
         const records = await pb.collection("products").getList(currentPage, PAGE_SIZE, {
           requestKey: null,
           filter: filter,
+          // by product number (Šifra), like the catalogue, so the order never jumps around.
+          // Products with the same number (or none) are sorted by name.
+          sort: "code,product_name",
         });
 
         if (ignore) return;
         setItems(records.items);
         setTotalItems(records.totalItems);
         setTotalPages(records.totalPages || Math.ceil(records.totalItems / PAGE_SIZE));
+        // loaded fine, so an old "couldn't load the products" message goes away
+        // (a categories message stays)
+        setError((prev) => (prev === "productsLoad" ? null : prev));
       } catch (err) {
         if (ignore) return;
         console.error("Error fetching products:", err);

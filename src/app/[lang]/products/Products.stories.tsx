@@ -27,7 +27,7 @@ export const Default: Story = {
     await expect(canvas.getByText("Testni izdelek 1")).toBeInTheDocument();
 
     // Clicking page 2 puts it in the URL (the URL is what loads the products)
-    await userEvent.click(canvas.getByRole("button", { name: "2" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Stran 2" }));
     await expect(getRouter().push).toHaveBeenCalledWith("/sl/products?page=2", {
       scroll: false,
     });

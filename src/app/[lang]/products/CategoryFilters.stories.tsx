@@ -30,6 +30,15 @@ export const Selected: Story = {
     selectedCategory: "zivali",
   },
   play: async ({ args, canvas, userEvent }) => {
+    // Screen readers hear which one is selected, not only the colour shows it
+    await expect(canvas.getByRole("button", { name: "Živali" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(canvas.getByRole("button", { name: "Fontane" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
     await userEvent.click(canvas.getByRole("button", { name: "Živali" }));
     await expect(args.onCategoryChange).toHaveBeenCalledWith("");
   },

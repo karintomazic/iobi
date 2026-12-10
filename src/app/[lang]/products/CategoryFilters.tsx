@@ -43,6 +43,8 @@ export default function CategoryFilters({
             <button
               key={filter.id}
               onClick={() => handleSelect(filter.id)}
+              // tells screen readers which category is selected, not only the colour
+              aria-pressed={isActive}
               className={`rounded-lg border-2 border-transparent px-2.5 py-1.5 text-left text-sm font-medium transition-colors duration-150 ${
                 isActive
                   ? "bg-primary/10 font-semibold text-secondary dark:text-primary-light"
@@ -65,6 +67,8 @@ export default function CategoryFilters({
           <button
             key={filter.id}
             onClick={() => handleSelect(filter.id)}
+            // tells screen readers which category is selected, not only the colour
+            aria-pressed={isActive}
             className={`rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-200 ${
               isActive
                 ? "border-2 border-primary bg-primary text-white"
