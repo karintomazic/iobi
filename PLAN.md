@@ -66,7 +66,7 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [x] Gallery lightbox used 800x600 for every photo; now each has its real size
   - [x] `sitemap.xml`, `robots.txt` and a share image per language (`[lang]/opengraph-image.tsx`,
         built at build time with Playfair from `@fontsource/playfair-display`). Full URLs come
-        from `SITE_URL` (`src/lib/site.ts`, defaults to localhost)
+        from `SITE_URL` (`src/lib/site.ts`, defaults to localhost; since the Dec 2026 review a production build stops without it)
 - [ ] **8. Finish**
   - [x] Product detail page `/sl/products/[id]`: photos with lightbox, details, inquiry and
         phone buttons, back link to the product's category, its own share picture, in the

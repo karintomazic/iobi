@@ -29,5 +29,7 @@ export default defineConfig({
     url: "http://localhost:3100/sl",
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
+    // a production build needs the site's address (see src/lib/site.ts)
+    env: { SITE_URL: "http://localhost:3100" },
   },
 });

@@ -131,7 +131,7 @@ and passes it to `LanguageProvider`. `src/proxy.ts` redirects URLs without a lan
 - `src/app/sitemap.ts` and `robots.ts` serve `/sitemap.xml` and `/robots.txt`. A new page
   needs adding to the sitemap's list. `[lang]/opengraph-image.tsx` draws the share image
   (one per language), drawn by `renderShareImage()` in `src/lib/share-image.tsx`. Full URLs use
-  `SITE_URL` from `src/lib/site.ts`. The sitemap also lists every product (rebuilt hourly).
+  `SITE_URL` from `src/lib/site.ts` (a production build stops without it; dev uses localhost). The sitemap also lists every product (rebuilt hourly).
 - Before using a string from outside (URL, PocketBase) as a key, check it with `isLanguage()`
   or `isCategoryKey()`.
 
@@ -165,5 +165,12 @@ empty box, and photos open smaller than they are (PhotoSwipe never shows more th
 
 All images use `next/image` (`<img>` gives a lint warning). Images in a box sized by CSS use
 `fill` + `sizes`, and the box needs `relative` (or `absolute`). `next.config.mjs` allows
-images from `NEXT_PUBLIC_POCKETBASE_URL/api/files/**`. A different PocketBase address (like
-the local Docker one with its port) needs its own entry there.
+images from the PocketBase address (`/api/files/**`), built like `src/lib/pocketbase.ts` does,
+so the local Docker port is included too.
+
+### Security headers
+
+`next.config.mjs` sends security headers on every page, including a Content Security Policy:
+scripts, styles and fonts only from the site itself, images and requests also from PocketBase.
+A new outside resource (an embedded map, analytics, a font from a CDN) needs adding there,
+or the browser blocks it. `e2e/security.spec.ts` fails if the policy blocks anything.
