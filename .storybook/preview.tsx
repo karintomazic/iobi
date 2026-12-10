@@ -51,8 +51,7 @@ const preview: Preview = {
       },
     },
 
-    // Every story gets the fake PocketBase data by default.
-    // A story can replace the `pocketbase` group, e.g. with emptyHandlers.
+    // Every story gets the product photos from the fake PocketBase
     msw: {
       handlers: {
         pocketbase: pocketbaseHandlers,

@@ -66,7 +66,7 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [x] Gallery lightbox used 800x600 for every photo; now each has its real size
   - [x] `sitemap.xml`, `robots.txt` and a share image per language (`[lang]/opengraph-image.tsx`,
         built at build time with Playfair from `@fontsource/playfair-display`). Full URLs come
-        from `SITE_URL` (`src/lib/site.ts`, defaults to localhost)
+        from `SITE_URL` (`src/lib/site.ts`, defaults to localhost; since the Dec 2026 review a production build stops without it)
 - [ ] **8. Finish**
   - [x] Product detail page `/sl/products/[id]`: photos with lightbox, details, inquiry and
         phone buttons, back link to the product's category, its own share picture, in the
@@ -79,6 +79,18 @@ All work happens on the `redesign` branch and is merged into `main` when finishe
   - [ ] Set `SITE_URL` to the real domain on the server (sitemap, robots.txt, hreflang and
         og:image URLs use it; `metadataBase` in `[lang]/layout.tsx` reads it)
   - [ ] Delete the TEST products, the client adds the real ones
+- [x] **9. Code review (Dec 2026)**, branch `fix/review`
+  - [x] A production build stops without `SITE_URL` (it used to fall back to localhost)
+  - [x] Security headers and a Content Security Policy in `next.config.mjs`
+  - [x] Screen readers hear the selected category (`aria-pressed`) and page
+        (`aria-current`, "Stran 2")
+  - [x] Products sorted by Šifra; an old error message goes away after a good load
+  - [x] One broken photo no longer hides a card's other photos; card photos open the
+        lightbox with the keyboard too
+  - [x] Products page and featured products load on the server, so they're in the HTML;
+        the browser no longer calls the PocketBase API
+  - [x] Tidy-ups: `npm audit fix` (dev tools), `PB_VERSION` really reaches the Docker build
+        (0.40.6), share images only read `public/img`, comment typos
 
 ## Open decisions
 

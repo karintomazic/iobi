@@ -27,7 +27,8 @@ test("sitemap.xml lists every page in all three languages", async ({ request }) 
   expect(sitemap).toContain("/sl/products/");
 });
 
-test("robots.txt points to the sitemap", async ({ request }) => {
+test("robots.txt points to the sitemap at the site's own address", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toContain("/sitemap.xml");
+  // SITE_URL is set in playwright.config.ts, so this shows the setting really arrives
+  expect(robots).toContain("http://localhost:3100/sitemap.xml");
 });

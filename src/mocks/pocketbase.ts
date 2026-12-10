@@ -1,8 +1,8 @@
-// Fake PocketBase data and MSW handlers for Storybook and tests.
-// Stories never call the real PocketBase: every request to
-// /api/collections/... or /api/files/... is answered from here.
+// Fake PocketBase data for Storybook and tests, and an MSW handler for the photos.
+// Stories never call the real PocketBase: every request to /api/files/... is
+// answered from here.
 // Names, prices and sizes are made up and only used in Storybook.
-import { delay, http, HttpResponse } from "msw";
+import { http, HttpResponse } from "msw";
 import type { CategoryRecord, ProductRecord } from "@/lib/pocketbase";
 
 export const mockCategories: CategoryRecord[] = [
@@ -56,21 +56,14 @@ export const mockProducts: ProductRecord[] = Array.from({ length: 25 }, (_, i) =
   };
 });
 
-/** The shape PocketBase's getList() answers with. */
-function listResponse<T>(items: T[], page: number, perPage: number) {
-  const start = (page - 1) * perPage;
-
-  return {
-    page,
-    perPage,
-    totalItems: items.length,
-    totalPages: Math.ceil(items.length / perPage),
-    items: items.slice(start, start + perPage),
-  };
-}
-
-/** Answers an image request with the photo of the same name in public/img. */
+/**
+ * Answers an image request with the photo of the same name in public/img.
+ * "missing.jpg" always fails, for stories that show a photo that can't load.
+ */
 async function photo(fileName: string) {
+  if (fileName === "missing.jpg") {
+    return new HttpResponse(null, { status: 404 });
+  }
   const image = await fetch(`/img/${fileName}`);
 
   return new HttpResponse(await image.arrayBuffer(), {
@@ -78,61 +71,12 @@ async function photo(fileName: string) {
   });
 }
 
-// `*` at the start matches any server address, so these work no matter
+// `*` at the start matches any server address, so this works no matter
 // what NEXT_PUBLIC_POCKETBASE_URL is set to.
-const categoriesPath = "*/api/collections/category/records";
-const productsPath = "*/api/collections/products/records";
 const filesPath = "*/api/files/:collectionId/:recordId/:fileName";
 
-/** Default handlers: the fake categories and products. */
+/** The product photos. Pages load the products themselves on the server, so in
+ * Storybook they're passed in as props; only the photos are fetched in the browser. */
 export const pocketbaseHandlers = [
-  http.get(categoriesPath, () => {
-    return HttpResponse.json(listResponse(mockCategories, 1, 50));
-  }),
-
-  http.get(productsPath, ({ request }) => {
-    const url = new URL(request.url);
-    const page = Number(url.searchParams.get("page")) || 1;
-    const perPage = Number(url.searchParams.get("perPage")) || 30;
-    const filter = url.searchParams.get("filter") ?? "";
-
-    let products = mockProducts;
-
-    if (filter.includes("featured = true")) {
-      products = products.filter((product) => product.featured);
-    }
-
-    // pb.filter() turns the category filter into: category.category = "zivali"
-    const categoryMatch = filter.match(/category\.category = "(\w+)"/);
-    if (categoryMatch) {
-      const categoryKey = categoryMatch[1];
-      products = products.filter((product) => product.category === `cat_${categoryKey}`);
-    }
-
-    return HttpResponse.json(listResponse(products, page, perPage));
-  }),
-
   http.get(filesPath, ({ params }) => photo(String(params.fileName))),
-];
-
-/** No products yet: PocketBase answers, but with empty lists. */
-export const emptyHandlers = [
-  http.get(categoriesPath, () => HttpResponse.json(listResponse(mockCategories, 1, 50))),
-  http.get(productsPath, () => HttpResponse.json(listResponse([], 1, 20))),
-];
-
-/** PocketBase is down: every request fails with a 500 error. */
-export const errorHandlers = [
-  http.get(categoriesPath, () => HttpResponse.json({ message: "Server error" }, { status: 500 })),
-  http.get(productsPath, () => HttpResponse.json({ message: "Server error" }, { status: 500 })),
-];
-
-/** PocketBase never answers, so the loading state stays on screen. */
-export const loadingHandlers = [
-  http.get(categoriesPath, async () => {
-    await delay("infinite");
-  }),
-  http.get(productsPath, async () => {
-    await delay("infinite");
-  }),
 ];

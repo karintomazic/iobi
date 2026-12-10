@@ -23,9 +23,10 @@ test("sharing a product link shows the product photo", async ({ page }) => {
   await page.getByRole("heading", { level: 3 }).first().getByRole("link").click();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-  // The product page has its own share picture, not the general one.
-  // Next.js fills in the <head> tags a moment after the page shows, so wait for it.
-  const ogImage = page.locator('meta[property="og:image"]');
+  // The product page has its own share picture, not the general one. Next.js swaps the
+  // <head> tags a moment after the page shows, and for an instant both the old general
+  // tag and the new one are there, so look for the product's own tag only.
+  const ogImage = page.locator('meta[property="og:image"][content*="/sl/products/"]');
   await expect(ogImage).toHaveAttribute("content", /\/sl\/products\/\w+\/opengraph-image/);
   const imageUrl = await ogImage.getAttribute("content");
 

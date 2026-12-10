@@ -20,7 +20,7 @@ export default async function ProductOpengraphImage({
   const firstImage = product?.product_image[0];
   const photo = firstImage
     ? getImageUrl(product, firstImage, "1200x0")
-    : await fileAsDataUrl("public/img/hero_img2.jpg", "image/jpeg");
+    : await fileAsDataUrl("hero_img2.jpg", "image/jpeg");
 
   return renderShareImage(product?.product_name ?? t.meta.ogTitle, t.footerText.tagline, photo);
 }

@@ -17,7 +17,17 @@ type Story = StoryObj<typeof meta>;
 
 export const FirstPage: Story = {
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "3" }));
+    // Screen readers hear "Stran 1" and that it's the current page
+    await expect(canvas.getByRole("button", { name: "Stran 1" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(canvas.getByRole("button", { name: "Stran 2" })).not.toHaveAttribute(
+      "aria-current",
+    );
+    await expect(canvas.getByRole("navigation", { name: "Strani" })).toBeInTheDocument();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Stran 3" }));
     await expect(args.onPageChange).toHaveBeenCalledWith(3);
   },
 };

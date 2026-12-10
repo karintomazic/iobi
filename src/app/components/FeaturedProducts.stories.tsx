@@ -1,12 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, waitFor } from "storybook/test";
-import { emptyHandlers, loadingHandlers } from "@/mocks/pocketbase";
+import { expect } from "storybook/test";
+import { mockProducts } from "@/mocks/pocketbase";
 import FeaturedProducts from "./FeaturedProducts";
 
-// The products marked "featured" in PocketBase (up to 4)
+// The products marked "featured" in PocketBase (up to 4). The home page loads them on
+// the server and passes them in.
+const featured = mockProducts.filter((product) => product.featured).slice(0, 4);
+
 const meta = {
   title: "Home/FeaturedProducts",
   component: FeaturedProducts,
+  args: {
+    items: featured,
+  },
   parameters: {
     layout: "fullscreen",
   },
@@ -17,8 +23,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    // 5 of the 25 fake products are featured, but only 4 are shown
-    await expect(await canvas.findByText("Testni izdelek 5")).toBeInTheDocument();
+    await expect(canvas.getByText("Testni izdelek 5")).toBeInTheDocument();
     await expect(canvas.getAllByText(/Testni izdelek/)).toHaveLength(4);
   },
 };
@@ -29,19 +34,12 @@ export const Mobile: Story = {
   },
 };
 
-// Gray boxes while PocketBase hasn't answered yet
-export const Loading: Story = {
-  parameters: {
-    msw: { handlers: { pocketbase: loadingHandlers } },
-  },
-};
-
 // No featured products: the whole section is hidden
 export const NoProducts: Story = {
-  parameters: {
-    msw: { handlers: { pocketbase: emptyHandlers } },
+  args: {
+    items: [],
   },
   play: async ({ canvasElement }) => {
-    await waitFor(() => expect(canvasElement.querySelector("section")).toBeNull());
+    await expect(canvasElement.querySelector("section")).toBeNull();
   },
 };

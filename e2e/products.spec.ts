@@ -17,7 +17,7 @@ test("homepage → category → page 2 → back", async ({ page }) => {
   await expect(productCards(page)).toHaveCount(20);
   const firstProductOnPage1 = await page.getByRole("heading", { level: 3 }).first().textContent();
 
-  await page.getByRole("button", { name: "2", exact: true }).click();
+  await page.getByRole("button", { name: "Stran 2", exact: true }).click();
   await expect(page).toHaveURL("/sl/products?category=zivali&page=2");
   await expect(page.getByRole("heading", { level: 3 }).first()).not.toHaveText(
     firstProductOnPage1 ?? "",
@@ -35,7 +35,10 @@ test("a shared link opens the same category and page", async ({ page }) => {
   await page.goto("/sl/products?category=zivali&page=2");
 
   await expect(productCards(page).first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "2", exact: true })).toHaveClass(/bg-primary/);
+  await expect(page.getByRole("button", { name: "Stran 2", exact: true })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
 });
 
 test("choosing a category starts again on page 1", async ({ page }) => {

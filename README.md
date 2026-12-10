@@ -55,11 +55,11 @@ A few decisions worth explaining:
 
 ## Tests
 
-| What                                                                                              | Tool                                                                                       | How many         |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------- |
-| Every component and page renders, interactions work, no accessibility problems                    | Storybook stories run as tests in Chromium (Vitest), with MSW serving fake PocketBase data | 66               |
-| Real user flows on the production build with the real PocketBase, on a desktop and a phone screen | Playwright                                                                                 | 62               |
-| Accessibility of every page in light and dark mode                                                | axe-core in Playwright                                                                     | (included above) |
+| What                                                                                              | Tool                                                                                           | How many         |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------- |
+| Every component and page renders, interactions work, no accessibility problems                    | Storybook stories run as tests in Chromium (Vitest), with fake products and MSW for the photos | 66               |
+| Real user flows on the production build with the real PocketBase, on a desktop and a phone screen | Playwright                                                                                     | 72               |
+| Accessibility of every page in light and dark mode                                                | axe-core in Playwright                                                                         | (included above) |
 
 GitHub Actions runs lint, the type check, the format check, the stories and the end-to-end tests
 on every push.
@@ -104,3 +104,5 @@ npm run test:e2e             # the Playwright tests (builds the site first)
 
 Set `SITE_URL` to the site's address (for example `https://example.com`). The sitemap,
 `robots.txt`, the `hreflang` links and the share pictures use it for their full URLs.
+They're built together with the site, so it has to be available **at build time**. A
+production build without it stops with an error instead of pointing everything to localhost.

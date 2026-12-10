@@ -9,7 +9,8 @@ against the code.
 ## Stack
 
 - **Frontend**: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4
-- **Backend**: PocketBase (v0.42 on the server, SDK `pocketbase` 0.29), hosted on Coolify
+- **Backend**: PocketBase (the admin panel shows v0.42.2, SDK `pocketbase` 0.29), hosted on
+  Coolify. The local Docker one uses 0.40.6, the newest on GitHub releases (`PB_VERSION`).
 - **Language**: TypeScript, strict mode. No JavaScript in `src` (`allowJs` is off).
 - **Libraries**: Headless UI 2 (mobile menu dialog), Swiper (product image slider),
   react-photoswipe-gallery (lightbox), Font Awesome 7 (icons)
@@ -32,9 +33,12 @@ npm run test:e2e   # end-to-end tests in e2e/ (builds the site, runs it on port 
 - Every component has a `*.stories.tsx` next to it. Pages are under "Pages/" in Storybook.
 - `.storybook/preview.tsx` wraps every story like `[lang]/layout.tsx` does: fonts and
   `LanguageProvider`. The "Language" menu in the toolbar switches sl/en/de.
-- Stories never call the real PocketBase. MSW answers with fake data from
-  `src/mocks/pocketbase.ts` (7 categories, 25 "Testni izdelek" products, photos from
-  `public/img`). A story can swap in `emptyHandlers`, `errorHandlers` or `loadingHandlers`.
+- Stories never call the real PocketBase. Pages load their products on the server, so
+  stories pass the fake data from `src/mocks/pocketbase.ts` in as props (7 categories,
+  25 "Testni izdelek" products). Storybook can't run async server components, so a page
+  that loads data has a separate component for its content (`ProductsView`, `HomeContent`)
+  and the stories show that. MSW only answers the photo requests, with photos from
+  `public/img`; the file name `missing.jpg` always fails.
 - `npm test` runs each story in Chromium: it must render, pass its `play` function and pass
   the axe accessibility check (all rules on).
 - URL changes are tested through the mocked router: `getRouter().push` from
@@ -101,9 +105,15 @@ Rules: everyone can read, only superusers can write.
 
 All under `/[lang]` (see i18n):
 
-- `/sl`: Hero, Categories, FeaturedProducts, GardenGallery, CTABanner, Footer
+- `/sl`: Hero, Categories, FeaturedProducts, GardenGallery, CTABanner, Footer (in
+  `components/HomeContent.tsx`). `page.tsx` loads the featured products on the server and is
+  built again at most every 5 minutes (`revalidate = 300`).
 - `/sl/products`: products from PocketBase, 20 per page, filter and page in the URL
-  (`?category=<key>&page=2`)
+  (`?category=<key>&page=2`). `page.tsx` reads them and loads the products on the server
+  for every visit (`src/lib/products.ts`), so they're in the HTML. `ProductsView.tsx` handles
+  the clicks: it only changes the URL, inside `startTransition`, and shows the gray boxes
+  until the server sends the new page. The browser never calls the PocketBase API, only
+  loads photos from it
 - `/sl/products/[id]`: one product (PocketBase record id). A server component: `getProduct()`
   loads it with `expand: "category"` (404 if it doesn't exist), `ProductDetail.tsx` shows it,
   and `opengraph-image.tsx` makes its share picture. Server-side PocketBase requests need
@@ -125,13 +135,13 @@ and passes it to `LanguageProvider`. `src/proxy.ts` redirects URLs without a lan
 - Internal links need the language: ``href={`/${language}/products`}``. Menu labels and hrefs
   (without the language) are in `src/app/data/navigation.json`.
 - `changeLanguage()` swaps the first part of the current URL and keeps the `?query`.
-- Titles and descriptions are in `translations[lang].meta`. Client pages (products, gallery,
-  contact) get them from a small `layout.tsx` next to them, because client components can't
-  export metadata. Each page also lists its three language versions (`alternates.languages`).
+- Titles and descriptions are in `translations[lang].meta`. Client pages (gallery, contact)
+  get them from a small `layout.tsx` next to them, because client components can't export
+  metadata. The products page has one too, from when it was a client page. Each page also lists its three language versions (`alternates.languages`).
 - `src/app/sitemap.ts` and `robots.ts` serve `/sitemap.xml` and `/robots.txt`. A new page
   needs adding to the sitemap's list. `[lang]/opengraph-image.tsx` draws the share image
   (one per language), drawn by `renderShareImage()` in `src/lib/share-image.tsx`. Full URLs use
-  `SITE_URL` from `src/lib/site.ts`. The sitemap also lists every product (rebuilt hourly).
+  `SITE_URL` from `src/lib/site.ts` (a production build stops without it; dev uses localhost). The sitemap also lists every product (rebuilt hourly).
 - Before using a string from outside (URL, PocketBase) as a key, check it with `isLanguage()`
   or `isCategoryKey()`.
 
@@ -165,5 +175,12 @@ empty box, and photos open smaller than they are (PhotoSwipe never shows more th
 
 All images use `next/image` (`<img>` gives a lint warning). Images in a box sized by CSS use
 `fill` + `sizes`, and the box needs `relative` (or `absolute`). `next.config.mjs` allows
-images from `NEXT_PUBLIC_POCKETBASE_URL/api/files/**`. A different PocketBase address (like
-the local Docker one with its port) needs its own entry there.
+images from the PocketBase address (`/api/files/**`), built like `src/lib/pocketbase.ts` does,
+so the local Docker port is included too.
+
+### Security headers
+
+`next.config.mjs` sends security headers on every page, including a Content Security Policy:
+scripts, styles, fonts and requests only from the site itself, images also from PocketBase.
+A new outside resource (an embedded map, analytics, a font from a CDN) needs adding there,
+or the browser blocks it. `e2e/security.spec.ts` fails if the policy blocks anything.

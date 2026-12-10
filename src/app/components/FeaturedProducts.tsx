@@ -1,29 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Gallery } from "react-photoswipe-gallery";
 import "photoswipe/dist/photoswipe.css";
 import Link from "next/link";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
 import ImageWithLoader from "@/app/[lang]/products/ImageWithLoader";
-import { pb, type ProductRecord } from "@/lib/pocketbase";
+import { type ProductRecord } from "@/lib/pocketbase";
 
-export default function FeaturedProducts() {
+interface FeaturedProductsProps {
+  // loaded on the server by the home page ([lang]/page.tsx)
+  items: ProductRecord[];
+}
+
+export default function FeaturedProducts({ items }: FeaturedProductsProps) {
   const { language } = useLanguage();
   const t = translations[language].featuredProducts;
-  const [items, setItems] = useState<ProductRecord[]>([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    pb.collection("products")
-      .getList(1, 4, { filter: "featured = true", sort: "-updated", requestKey: null })
-      .then((res) => setItems(res.items))
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, []);
-
-  if (!loading && items.length === 0) return null;
+  // no featured products (or PocketBase couldn't be reached): hide the whole section
+  if (items.length === 0) return null;
 
   return (
     <section className="bg-white py-16 sm:py-24 dark:bg-gray-900">
@@ -47,24 +42,13 @@ export default function FeaturedProducts() {
           </Link>
         </div>
 
-        {loading ? (
+        <Gallery>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[...Array(4)].map((_, i) => (
-              <div
-                key={i}
-                className="h-80 animate-pulse rounded-2xl bg-gray-200 dark:bg-gray-800"
-              />
+            {items.map((item) => (
+              <ImageWithLoader key={item.id} item={item} />
             ))}
           </div>
-        ) : (
-          <Gallery>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {items.map((item) => (
-                <ImageWithLoader key={item.id} item={item} />
-              ))}
-            </div>
-          </Gallery>
-        )}
+        </Gallery>
 
         <div className="mt-10 text-center sm:hidden">
           <Link

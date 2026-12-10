@@ -33,7 +33,7 @@ export default function ProductPagination({
   const visiblePages = getVisiblePages();
 
   return (
-    <div className="mt-12 flex items-center justify-center gap-1.5">
+    <nav aria-label={t.label} className="mt-12 flex items-center justify-center gap-1.5">
       <button
         onClick={() => onPageChange(currentPage - 1)}
         aria-label={t.previous}
@@ -63,6 +63,9 @@ export default function ProductPagination({
           <button
             key={p}
             onClick={() => onPageChange(p)}
+            // screen readers hear "Page 2", and "current page" on the one that's open
+            aria-label={`${t.page} ${p}`}
+            aria-current={p === currentPage ? "page" : undefined}
             className={`h-9 w-9 rounded-full text-sm font-semibold transition-colors duration-200 ${
               p === currentPage
                 ? "bg-primary text-white"
@@ -90,6 +93,6 @@ export default function ProductPagination({
           <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
         </svg>
       </button>
-    </div>
+    </nav>
   );
 }

@@ -129,6 +129,8 @@ const sl = {
   pagination: {
     previous: "Nazaj",
     next: "Naprej",
+    // the name of the list of page numbers, for screen readers
+    label: "Strani",
     page: "Stran",
     of: "od",
   },
@@ -268,6 +270,8 @@ const en: Translation = {
   pagination: {
     previous: "Previous",
     next: "Next",
+    // the name of the list of page numbers, for screen readers
+    label: "Pages",
     page: "Page",
     of: "of",
   },
@@ -404,6 +408,8 @@ const de: Translation = {
   pagination: {
     previous: "Zurück",
     next: "Weiter",
+    // the name of the list of page numbers, for screen readers
+    label: "Seiten",
     page: "Seite",
     of: "von",
   },
